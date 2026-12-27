@@ -693,9 +693,10 @@ if (typeof Swiper !== 'undefined') {
     const projectSwiper = new Swiper('.project-swiper', {
         effect: 'cards',
         grabCursor: true,
+        autoHeight: true,
         cardsEffect: {
-            perSlideOffset: 12, // Space between cards in the stack
-            perSlideRotate: 4,  // Rotation of cards
+            perSlideOffset: 12,
+            perSlideRotate: 4,
             rotate: true,
             slideShadows: true,
         },
