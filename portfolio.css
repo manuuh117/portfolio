@@ -1276,3 +1276,158 @@ footer {
 .mobile-nav a:hover {
     color: var(--text-muted);
 }
+
+/* =========================================
+   Clean viewing mode: content-first layout
+   ========================================= */
+html[data-view-mode="clean"] {
+    --bg-main: #f5f6f8;
+    --bg-card: #ffffff;
+    --bg-panel: rgba(255, 255, 255, 0.94);
+    --text-primary: #17202b;
+    --text-muted: #586575;
+    --accent-blue: #1d4ed8;
+    --accent-blue-glow: rgba(29, 78, 216, 0.12);
+    --accent-green: #1d4ed8;
+    --accent-green-glow: rgba(29, 78, 216, 0.1);
+    --border-color: rgba(23, 32, 43, 0.12);
+    --shadow-dark: rgba(23, 32, 43, 0.08);
+    --shadow-light: rgba(255, 255, 255, 0.9);
+    --img-filter: none;
+    color-scheme: light;
+}
+html[data-view-mode="clean"] body {
+    background: var(--bg-main);
+    color: var(--text-primary);
+}
+.view-mode-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-primary);
+    font: 500 0.82rem var(--font-body);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+.view-mode-btn:hover,
+html[data-view-mode="clean"] .view-mode-btn {
+    background: var(--bg-card);
+    border-color: var(--accent-blue);
+}
+html[data-view-mode="clean"] #network-canvas,
+html[data-view-mode="clean"] #terminal-boot,
+html[data-view-mode="clean"] #sound-toggle,
+html[data-view-mode="clean"] .projects-bg-text {
+    display: none !important;
+}
+html[data-view-mode="clean"] .navbar {
+    background: rgba(255,255,255,0.92);
+    border-bottom: 1px solid rgba(23,32,43,0.1);
+    box-shadow: 0 4px 20px rgba(23,32,43,0.04);
+}
+html[data-view-mode="clean"] .logo {
+    color: var(--text-primary);
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    animation: none;
+}
+html[data-view-mode="clean"] .nav-links a,
+html[data-view-mode="clean"] .theme-option {
+    color: var(--text-muted);
+}
+html[data-view-mode="clean"] .nav-links a:hover,
+html[data-view-mode="clean"] .nav-links a.active {
+    color: var(--accent-blue);
+}
+html[data-view-mode="clean"] .project-swiper {
+    width: 100%;
+    max-width: 100%;
+    height: auto !important;
+    overflow: visible;
+    padding: 1.25rem 0 2rem;
+}
+html[data-view-mode="clean"] .project-swiper .swiper-wrapper {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    align-items: stretch;
+    gap: 1.25rem;
+    transform: none !important;
+    height: auto !important;
+}
+html[data-view-mode="clean"] .project-swiper .swiper-slide {
+    position: relative !important;
+    inset: auto !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+    opacity: 1 !important;
+    box-shadow: 0 10px 30px rgba(23,32,43,0.07);
+    border: 1px solid rgba(23,32,43,0.1);
+    border-radius: 14px;
+    background: #fff;
+}
+html[data-view-mode="clean"] .card-image-wrapper {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-bottom: 1px solid rgba(23,32,43,0.08);
+}
+html[data-view-mode="clean"] .card-image {
+    filter: none;
+}
+html[data-view-mode="clean"] .card-content {
+    padding: 1.15rem;
+}
+html[data-view-mode="clean"] .project-title {
+    color: #17202b;
+    font-size: 1rem;
+    line-height: 1.35;
+}
+html[data-view-mode="clean"] .project-desc {
+    color: #586575;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+html[data-view-mode="clean"] .tech-stack {
+    margin-top: 0.8rem;
+}
+html[data-view-mode="clean"] .data-badge {
+    border-color: rgba(23,32,43,0.14);
+    color: #425166;
+}
+html[data-view-mode="clean"] .project-links a {
+    color: #1d4ed8;
+}
+html[data-view-mode="clean"] .section-heading,
+html[data-view-mode="clean"] .gazette-headline,
+html[data-view-mode="clean"] .hero-title {
+    color: var(--text-primary);
+    text-shadow: none;
+}
+html[data-view-mode="clean"] .marquee-section {
+    opacity: 0.65;
+}
+html[data-view-mode="clean"] *,
+html[data-view-mode="clean"] *::before,
+html[data-view-mode="clean"] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+}
+@media (max-width: 768px) {
+    .view-mode-btn {
+        padding: 0.58rem 0.68rem;
+        font-size: 0.75rem;
+    }
+    .view-mode-btn span { display: none; }
+    html[data-view-mode="clean"] .project-swiper .swiper-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
