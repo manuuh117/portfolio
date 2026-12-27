@@ -969,6 +969,56 @@ function downloadCV() {
 
 
 // ==========================================
+// Accessible appearance preferences
+const appearanceButton = document.getElementById('appearance-btn');
+const appearanceMenu = document.getElementById('appearance-menu');
+const appearanceOptions = document.querySelectorAll('.appearance-option');
+const savedAppearance = localStorage.getItem('portfolio-clean-appearance') || 'soft';
+
+function applyAppearance(appearance) {
+    const allowed = ['soft', 'warm', 'dark', 'system'];
+    const selected = allowed.includes(appearance) ? appearance : 'soft';
+    document.documentElement.setAttribute('data-clean-appearance', selected);
+    appearanceOptions.forEach((option) => {
+        option.setAttribute('aria-pressed', String(option.dataset.appearance === selected));
+    });
+    localStorage.setItem('portfolio-clean-appearance', selected);
+}
+
+applyAppearance(savedAppearance);
+
+if (appearanceButton && appearanceMenu) {
+    appearanceButton.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const isOpen = appearanceMenu.classList.toggle('is-open');
+        appearanceButton.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    appearanceOptions.forEach((option) => {
+        option.addEventListener('click', () => {
+            applyAppearance(option.dataset.appearance);
+            appearanceMenu.classList.remove('is-open');
+            appearanceButton.setAttribute('aria-expanded', 'false');
+            if (soundEnabled) playUiTick();
+        });
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!event.target.closest('.appearance-control')) {
+            appearanceMenu.classList.remove('is-open');
+            appearanceButton.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            appearanceMenu.classList.remove('is-open');
+            appearanceButton.setAttribute('aria-expanded', 'false');
+            appearanceButton.focus();
+        }
+    });
+}
+
 // 12. Content-first viewing mode
 // ==========================================
 const viewModeButton = document.getElementById('view-mode-btn');
