@@ -694,43 +694,60 @@ if (savedTheme) {
 }
 
 // ==========================================
-// 10. 3D Stacked Card Deck (Swiper.js)
 // ==========================================
-if (typeof Swiper !== 'undefined') {
-    const projectSwiperElement = document.querySelector('.project-swiper');
+// 10. Project gallery: grid in Clean view,
+//     interactive card deck in Showcase view
+// ==========================================
+let projectSwiper = null;
+const projectSwiperElement = document.querySelector('.project-swiper');
+const projectSlides = projectSwiperElement
+    ? Array.from(projectSwiperElement.querySelectorAll('.project-card'))
+    : [];
+let projectMeasureFrame = 0;
 
-    if (projectSwiperElement) {
-        const projectSlides = Array.from(projectSwiperElement.querySelectorAll('.project-card'));
-        let projectMeasureFrame;
+function balanceProjectCards() {
+    if (!projectSlides.length) return;
+    cancelAnimationFrame(projectMeasureFrame);
+    projectMeasureFrame = requestAnimationFrame(() => {
+        const cleanMode = document.documentElement.getAttribute('data-view-mode') === 'clean';
+        projectSlides.forEach((slide) => {
+            slide.style.height = '';
+            slide.style.minHeight = '';
+        });
 
-        // The cards deck needs equal slide dimensions. Size every card to the
-        // tallest real card at the current viewport width, not to a fixed guess.
-        const balanceProjectCards = () => {
-            cancelAnimationFrame(projectMeasureFrame);
-            projectMeasureFrame = requestAnimationFrame(() => {
-                projectSlides.forEach((slide) => {
-                    slide.style.height = 'auto';
-                    slide.style.minHeight = '0';
-                });
+        // Content-led cards in Clean view must never inherit the tallest
+        // card's height. Equal dimensions are only needed for the 3D deck.
+        if (cleanMode) return;
 
-                const tallestCard = Math.ceil(Math.max(
-                    0,
-                    ...projectSlides.map((slide) => slide.getBoundingClientRect().height)
-                ));
-
-                if (tallestCard > 0) {
-                    projectSlides.forEach((slide) => {
-                        slide.style.height = tallestCard + 'px';
-                    });
-                }
-
-                if (projectSwiper && !projectSwiper.destroyed) {
-                    projectSwiper.update();
-                }
+        const tallestCard = Math.ceil(Math.max(
+            0,
+            ...projectSlides.map((slide) => slide.getBoundingClientRect().height)
+        ));
+        if (tallestCard > 0) {
+            projectSlides.forEach((slide) => {
+                slide.style.height = tallestCard + 'px';
             });
-        };
+        }
+        if (projectSwiper && !projectSwiper.destroyed) projectSwiper.update();
+    });
+}
 
-        let projectSwiper;
+function setProjectViewMode(cleanMode) {
+    if (!projectSwiperElement || typeof Swiper === 'undefined') return;
+
+    if (cleanMode) {
+        if (projectSwiper && !projectSwiper.destroyed) {
+            projectSwiper.destroy(true, true);
+            projectSwiper = null;
+        }
+        projectSlides.forEach((slide) => {
+            slide.style.height = '';
+            slide.style.minHeight = '';
+        });
+        return;
+    }
+
+    if (!projectSwiper || projectSwiper.destroyed) {
         projectSwiper = new Swiper(projectSwiperElement, {
             effect: 'cards',
             grabCursor: true,
@@ -748,27 +765,28 @@ if (typeof Swiper !== 'undefined') {
                 slideChangeTransitionEnd: balanceProjectCards,
             },
         });
-
-        window.addEventListener('resize', balanceProjectCards, { passive: true });
-
-        projectSlides.forEach((slide) => {
-            slide.querySelectorAll('img').forEach((img) => {
-                if (!img.complete) {
-                    img.addEventListener('load', balanceProjectCards, { once: true });
-                    img.addEventListener('error', balanceProjectCards, { once: true });
-                }
-            });
-        });
-
-        if (document.fonts && document.fonts.ready) {
-            document.fonts.ready.then(balanceProjectCards);
-        }
-
-        balanceProjectCards();
     }
+    balanceProjectCards();
 }
 
-// ==========================================
+if (projectSwiperElement && typeof Swiper !== 'undefined') {
+    projectSlides.forEach((slide) => {
+        slide.querySelectorAll('img').forEach((img) => {
+            if (!img.complete) {
+                img.addEventListener('load', balanceProjectCards, { once: true });
+                img.addEventListener('error', balanceProjectCards, { once: true });
+            }
+        });
+    });
+    window.addEventListener('resize', balanceProjectCards, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(balanceProjectCards);
+    }
+    setProjectViewMode(
+        document.documentElement.getAttribute('data-view-mode') === 'clean'
+    );
+}
+
 // 11. Terminal CV Generator
 // ==========================================
 const cvData = `
@@ -955,9 +973,8 @@ const applyViewMode = (mode) => {
         viewModeButton.title = clean ? 'Switch to showcase mode' : 'Switch to clean viewing mode';
     }
     localStorage.setItem('portfolio-view-mode', clean ? 'clean' : 'showcase');
-    if (typeof projectSwiper !== 'undefined' && projectSwiper && !projectSwiper.destroyed) {
-        requestAnimationFrame(() => projectSwiper.update());
-    }
+    setProjectViewMode(clean);
+    requestAnimationFrame(balanceProjectCards);
 };
 if (savedViewMode === 'clean') {
     document.documentElement.setAttribute('data-view-mode', 'clean');
