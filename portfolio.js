@@ -769,7 +769,7 @@ const cvProfile = {
     experience: [{
         title: "Software Developer",
         company: "EliteScope",
-        period: "2024 – Present",
+        period: "Since second year of university – Present",
         bullets: [
             "Develop and maintain features for trading-focused web applications, including user-facing interfaces and trading workflows.",
             "Build frontend functionality and connect application interfaces to backend services and external APIs.",
