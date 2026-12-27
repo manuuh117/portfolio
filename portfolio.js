@@ -472,6 +472,7 @@ let wpm = 0;
 let isPlaying = false;
 let startTime = 0;
 let wordsCompleted = 0;
+let charactersCompleted = 0;
 
 const targetWordEl = document.getElementById('target-word');
 const typedWordEl = document.getElementById('typed-word');
@@ -535,8 +536,8 @@ function handleGameKey(keyChar) {
             if (typedWord === currentWord) {
                 wordsCompleted++;
                 const timeElapsedMinutes = (Date.now() - startTime) / 60000;
-                const totalCharsTyped = wordsCompleted * 6;
-                wpm = Math.floor((totalCharsTyped / 5) / timeElapsedMinutes);
+                charactersCompleted += currentWord.length;
+                wpm = Math.floor((charactersCompleted / 5) / timeElapsedMinutes);
                 
                 wpmDisplay.textContent = wpm;
                 typedWordEl.style.color = "var(--term-green)";
@@ -556,29 +557,15 @@ function handleGameKey(keyChar) {
 
 function triggerMainframeHack() {
     isPlaying = false;
-    const glitchOverlay = document.getElementById('glitch-overlay');
-    const rewardContainer = document.getElementById('reward-container');
-    
-    // 1. Violent Glitch
-    glitchOverlay.classList.add('active');
     gameStatus.textContent = "CHALLENGE COMPLETE";
-    gameStatus.style.color = "var(--term-red)";
-    if(soundEnabled) playUiTick(); // harsh sound
-    
-    setTimeout(() => {
-        // Keep the visitor’s selected appearance unchanged.
-        
-        // 3. Remove Glitch, Show Reward
-        glitchOverlay.classList.remove('active');
-        gameStatus.textContent = "SIGNAL SPRINT COMPLETE";
-        gameStatus.style.color = "var(--term-green)";
-        
-        targetWordEl.textContent = `WELL DONE`;
-        typedWordEl.textContent = `${playerName} — 5 WORDS COMPLETED`;
-        targetWordEl.style.fontSize = "2rem"; // shrink slightly to fit
-        
-        rewardContainer.style.display = "flex";
-    }, 1500); // Shortened duration for eye comfort
+    gameStatus.style.color = "var(--accent-green)";
+    if (soundEnabled) playUiTick();
+
+    targetWordEl.textContent = "WELL DONE";
+    typedWordEl.textContent = playerName + " — 5 WORDS COMPLETED";
+    targetWordEl.style.fontSize = "2rem";
+    const rewardContainer = document.getElementById('reward-container');
+    if (rewardContainer) rewardContainer.style.display = "flex";
 }
 
 // Restart Game Button Logic
@@ -587,6 +574,7 @@ if (restartGameBtn) {
     restartGameBtn.addEventListener('click', () => {
         document.getElementById('reward-container').style.display = "none";
         wordsCompleted = 0;
+        charactersCompleted = 0;
         wpm = 0;
         isPlaying = false;
         startTime = 0;
@@ -679,7 +667,7 @@ keys.forEach(key => {
 // ==========================================
 const debugChallenges = [
     {
-        code: 'const total = 10;\\n total = total + 5;\\nconsole.log(total);',
+        code: 'const total = 10;\n total = total + 5;\nconsole.log(total);',
         prompt: 'Why does this code throw an error?',
         options: [
             'A const variable cannot be reassigned.',
@@ -690,7 +678,7 @@ const debugChallenges = [
         explanation: 'Correct. A const binding cannot be reassigned. Use let when the value needs to change.'
     },
     {
-        code: 'const user = { name: "Nuel" };\\nuser.name = "Emmanuel";\\nconsole.log(user.name);',
+        code: 'const user = { name: "Nuel" };\nuser.name = "Emmanuel";\nconsole.log(user.name);',
         prompt: 'What happens when this code runs?',
         options: [
             'It throws because user is declared with const.',
@@ -701,7 +689,7 @@ const debugChallenges = [
         explanation: 'Correct. const prevents reassignment of the object binding, but its properties can still be changed.'
     },
     {
-        code: 'const numbers = [1, 2, 3];\\nconst doubled = numbers.map(n => { n * 2 });',
+        code: 'const numbers = [1, 2, 3];\nconst doubled = numbers.map(n => { n * 2 });',
         prompt: 'Why does doubled contain undefined values?',
         options: [
             'map() cannot be used with arrow functions.',
@@ -1049,7 +1037,7 @@ if (btnGenerateCv) {
             
             if (index >= cvData.length) {
                 clearInterval(typeInterval);
-                cvOutput.textContent += '\\n\\n> DATA_EXTRACTION_COMPLETE...\\n> ';
+                cvOutput.textContent += '\n\n> DATA_EXTRACTION_COMPLETE...\n> ';
                 
                 // Create a manual download button to bypass mobile async download blocking
                 const finalBtn = document.createElement('button');
