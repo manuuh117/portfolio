@@ -1,26 +1,27 @@
 // ==========================================
 // 1. Lenis Smooth Scrolling Setup
 // ==========================================
-const lenis = new Lenis({
-    duration: 1.2,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    direction: 'vertical',
-    gestureDirection: 'vertical',
-    smooth: true,
-    mouseMultiplier: 1,
-    smoothTouch: false,
-    touchMultiplier: 2,
-    infinite: false,
-});
-
-// Integrate Lenis with GSAP ScrollTrigger
-lenis.on('scroll', ScrollTrigger.update);
-
-gsap.ticker.add((time) => {
-    lenis.raf(time * 1000);
-});
-
-gsap.ticker.lagSmoothing(0);
+// Smooth scrolling is an enhancement; native scrolling must remain functional
+// if a CDN dependency is unavailable.
+let lenis = null;
+if (typeof Lenis !== 'undefined') {
+    lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        direction: 'vertical',
+        gestureDirection: 'vertical',
+        smooth: true,
+        mouseMultiplier: 1,
+        smoothTouch: false,
+        touchMultiplier: 2,
+        infinite: false,
+    });
+    if (typeof ScrollTrigger !== 'undefined' && typeof gsap !== 'undefined') {
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+    }
+}
 
 
 // ==========================================
@@ -91,6 +92,7 @@ function runBootSequence() {
     // Clean view prioritizes immediate access to the portfolio content.
     if (document.documentElement.getAttribute('data-view-mode') === 'clean') {
         initWordMarquee();
+        initSectionTransitions();
         // Clean mode skips the boot/GSAP sequence, so explicitly reveal elements
         // whose default CSS state is hidden for animation.
         document.querySelectorAll('.gsap-fade-up, .gsap-fade-left, .gsap-fade-right, .gsap-stagger')
@@ -133,7 +135,7 @@ window.addEventListener('load', runBootSequence);
 // ==========================================
 // 4. GSAP Animations & Magnetic Buttons
 // ==========================================
-gsap.registerPlugin(ScrollTrigger);
+if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
 
 // The word ribbon is shared by Showcase and Clean View. Keep it outside
 // the Showcase-only animation sequence so Clean View does not leave it static.
@@ -148,6 +150,40 @@ function initWordMarquee() {
         ease: 'none',
         duration: 25,
         repeat: -1
+    });
+}
+
+function initSectionTransitions() {
+    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    gsap.utils.toArray('main > section:not(.hero-section) .section-container').forEach((content) => {
+        if (content.dataset.sectionTransitionReady === 'true') return;
+        content.dataset.sectionTransitionReady = 'true';
+        gsap.fromTo(content,
+            {
+                y: 54,
+                rotateX: 3,
+                scale: 0.985,
+                autoAlpha: 0.72,
+                transformPerspective: 1200,
+                transformOrigin: '50% 0%'
+            },
+            {
+                y: 0,
+                rotateX: 0,
+                scale: 1,
+                autoAlpha: 1,
+                duration: 1.15,
+                ease: 'power3.out',
+                clearProps: 'transform',
+                scrollTrigger: {
+                    trigger: content.parentElement,
+                    start: 'top 88%',
+                    once: true
+                }
+            }
+        );
     });
 }
 
@@ -224,22 +260,10 @@ function initGSAPAnimations() {
     // 4.5 Dimensional horizontal word ribbon (shared with Clean View)
     initWordMarquee();
 
-    // 4.6 Subtle 3D section arrivals. Animate inner content, not section
-    // shells, so page height, anchor positions and fixed navigation stay stable.
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        gsap.utils.toArray('main > section:not(.hero-section) .section-container').forEach((content) => {
-            gsap.fromTo(content,
-                { y: 46, rotateX: 2.2, scale: 0.988, autoAlpha: 0.78, transformPerspective: 1100, transformOrigin: '50% 0%' },
-                {
-                    y: 0, rotateX: 0, scale: 1, autoAlpha: 1,
-                    duration: 1.05, ease: 'power3.out',
-                    scrollTrigger: { trigger: content.parentElement, start: 'top 82%', once: true }
-                }
-            );
-        });
-    }
+    // Shared 3D section transitions also run in Clean View.
+    initSectionTransitions();
 
-    // 4.6 Bento Box Parallax Physics
+    // 4.7 Bento Box Parallax Physics
     gsap.utils.toArray('.bento-item').forEach((item, i) => {
         gsap.to(item, {
             yPercent: -15 * (i % 2 === 0 ? 1 : 0.5), // Subtle offset speeds based on index
