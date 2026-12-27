@@ -930,3 +930,37 @@ function downloadCV() {
         }, 1000);
     }, 100);
 }
+
+
+// ==========================================
+// 12. Content-first viewing mode
+// ==========================================
+const viewModeButton = document.getElementById('view-mode-btn');
+const savedViewMode = localStorage.getItem('portfolio-view-mode');
+const applyViewMode = (mode) => {
+    const clean = mode === 'clean';
+    document.documentElement.setAttribute('data-view-mode', clean ? 'clean' : 'showcase');
+    if (viewModeButton) {
+        viewModeButton.setAttribute('aria-pressed', String(clean));
+        viewModeButton.innerHTML = clean
+            ? '<i class="fas fa-wand-magic-sparkles"></i><span>Showcase view</span>'
+            : '<i class="fas fa-eye"></i><span>Clean view</span>';
+        viewModeButton.title = clean ? 'Switch to showcase mode' : 'Switch to clean viewing mode';
+    }
+    localStorage.setItem('portfolio-view-mode', clean ? 'clean' : 'showcase');
+    if (typeof projectSwiper !== 'undefined' && projectSwiper && !projectSwiper.destroyed) {
+        requestAnimationFrame(() => projectSwiper.update());
+    }
+};
+if (savedViewMode === 'clean') {
+    document.documentElement.setAttribute('data-view-mode', 'clean');
+}
+if (viewModeButton) {
+    viewModeButton.addEventListener('click', () => {
+        const nextMode = document.documentElement.getAttribute('data-view-mode') === 'clean'
+            ? 'showcase'
+            : 'clean';
+        applyViewMode(nextMode);
+        if (soundEnabled) playUiTick();
+    });
+}
