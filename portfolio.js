@@ -760,7 +760,11 @@ const cvProfile = {
     name: "Kimathi Emmanuel Mugendi",
     role: "Software Engineer | Full-Stack Development & Trading Systems",
     location: "Nairobi, Kenya",
+    email: "techmarz51@gmail.com",
+    phone: "0116922951",
     links: [
+        "Email: techmarz51@gmail.com",
+        "Phone: 0116922951",
         "Portfolio: https://enuel.site",
         "GitHub: https://github.com/manuuh117",
         "LinkedIn: https://linkedin.com/in/emmanuel-mugendi-35655636a"
@@ -931,7 +935,7 @@ function downloadCV() {
 
     const drawPageHeader = () => {
         doc.setFillColor(...navy);
-        doc.rect(0, 0, pageWidth, 43, "F");
+        doc.rect(0, 0, pageWidth, 47, "F");
         doc.setFont("helvetica", "bold");
         doc.setFontSize(20);
         doc.setTextColor(255, 255, 255);
@@ -941,8 +945,9 @@ function downloadCV() {
         doc.setTextColor(211, 222, 232);
         doc.text(cvProfile.role, margin, 24);
         doc.setFontSize(8);
-        doc.text("Nairobi, Kenya  |  https://enuel.site  |  github.com/manuuh117", margin, 32);
-        doc.text("linkedin.com/in/emmanuel-mugendi-35655636a", margin, 37);
+        doc.text("Nairobi, Kenya  |  0116922951  |  techmarz51@gmail.com", margin, 32);
+        doc.text("Portfolio: https://enuel.site  |  GitHub: github.com/manuuh117", margin, 37);
+        doc.text("LinkedIn: linkedin.com/in/emmanuel-mugendi-35655636a", margin, 41);
     };
 
     const addPage = () => {
