@@ -2935,3 +2935,26 @@ html[data-view-mode="clean"] .debug-feedback.is-incorrect { color: #a43e48; }
     .debug-code { padding: .85rem; font-size: .76rem; }
     .debug-actions button { flex: 1 1 100%; }
 }
+
+.signal-sprint-heading {
+    margin: 0 0 -1.5rem;
+}
+.signal-sprint-heading h3 {
+    margin: 0 0 .35rem;
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+    font-size: clamp(1.35rem, 3vw, 1.9rem);
+    letter-spacing: -.045em;
+}
+.signal-sprint-heading p:not(.debug-eyebrow) {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: .9rem;
+    line-height: 1.65;
+}
+html[data-view-mode="clean"] .signal-sprint-heading h3 {
+    color: var(--clean-ink);
+}
+html[data-view-mode="clean"] .signal-sprint-heading p:not(.debug-eyebrow) {
+    color: var(--clean-muted);
+}
