@@ -645,19 +645,24 @@ h1, h2, h3, h4 {
 
 .project-swiper {
     width: 100%;
-    max-width: 320px;
-    height: 500px;
+    max-width: 380px;
+    height: auto;
     margin: 0 auto;
-    padding: 2rem 0;
+    padding: 2rem 0 3rem;
     z-index: 2;
+}
+
+.project-swiper .swiper-wrapper {
+    align-items: stretch;
 }
 
 .project-swiper .swiper-slide {
     width: 100%;
-    height: 100%;
+    height: auto;
+    min-height: 0;
     display: flex;
     flex-direction: column;
-    overflow: hidden; /* To keep images rounded within card */
+    overflow: hidden;
 }
 
 .card-image-wrapper {
@@ -688,8 +693,9 @@ h1, h2, h3, h4 {
 
 @media (min-width: 768px) {
     .project-swiper {
-        width: 450px;
-        height: 480px;
+        width: 480px;
+        max-width: 100%;
+        height: auto;
     }
 }
 
