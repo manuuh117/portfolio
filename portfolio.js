@@ -723,7 +723,8 @@ if (typeof Swiper !== 'undefined') {
             });
         };
 
-        const projectSwiper = new Swiper(projectSwiperElement, {
+        let projectSwiper;
+        projectSwiper = new Swiper(projectSwiperElement, {
             effect: 'cards',
             grabCursor: true,
             autoHeight: false,
