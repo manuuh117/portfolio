@@ -932,156 +932,6 @@ h1, h2, h3, h4 {
     background: rgba(0, 0, 0, 0.4);
 }
 
-.game-screen {
-    position: relative;
-    background: #050505;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 4px;
-    padding: 1.5rem;
-    min-height: 250px;
-    overflow: hidden;
-    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
-}
-
-/* Anime Background Carousel */
-.game-bg-carousel {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-}
-
-.carousel-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.7); /* Darken to ensure text readability */
-    z-index: 1;
-}
-
-.carousel-img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    animation: fadeCarousel 15s infinite ease-in-out;
-    z-index: 0;
-    filter: var(--img-filter); /* Adapt to theme */
-    transition: filter 0.5s ease;
-}
-
-.carousel-img.img-1 { animation-delay: 0s; }
-.carousel-img.img-2 { animation-delay: 5s; }
-.carousel-img.img-3 { animation-delay: 10s; }
-
-@keyframes fadeCarousel {
-    0%, 100% { opacity: 0; transform: scale(1.1); }
-    10%, 33% { opacity: 1; transform: scale(1); }
-    43% { opacity: 0; transform: scale(1.1); }
-}
-
-/* Game Content */
-.game-content-layer {
-    position: relative;
-    z-index: 2;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-.game-header {
-    display: flex;
-    justify-content: space-between;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    padding-bottom: 0.5rem;
-    margin-bottom: 2rem;
-    font-size: 0.9rem;
-}
-
-.game-body {
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-.word-target {
-    font-family: var(--font-heading);
-    font-size: 3rem;
-    color: var(--text-primary);
-    letter-spacing: 2px;
-    margin-bottom: 0.5rem;
-    transition: var(--transition);
-}
-
-.word-input {
-    font-family: var(--font-code);
-    font-size: 1.5rem;
-    color: var(--accent-blue);
-    height: 2rem;
-}
-
-.game-instructions {
-    text-align: center;
-    font-size: 0.8rem;
-    margin-top: 2rem;
-    color: var(--text-muted);
-}
-
-/* Glassmorphic Keyboard */
-.keyboard-container {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    max-width: 800px;
-    margin: 0 auto;
-    width: 100%;
-}
-
-.key-row {
-    display: flex;
-    justify-content: center;
-    gap: 0.5rem;
-}
-
-.key {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 60px;
-    height: 60px;
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 4px;
-    font-family: var(--font-body);
-    font-weight: 600;
-    font-size: 1.2rem;
-    color: var(--text-muted);
-    transition: all 0.1s;
-    user-select: none;
-    /* Neumorphic subtle pop */
-    box-shadow: 2px 2px 5px rgba(0,0,0,0.5), -1px -1px 3px rgba(255,255,255,0.02);
-}
-
-.key.active {
-    background: var(--accent-blue);
-    color: var(--bg-main);
-    border-color: var(--accent-blue);
-    transform: translateY(2px) scale(0.95);
-    /* Neumorphic pressed state */
-    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.5), 0 0 15px var(--accent-blue-glow);
-}
-
 /* Contact */
 .contact-subtitle {
     max-width: 600px;
@@ -1252,15 +1102,7 @@ footer {
         height: 400px; /* Give fluid image height on mobile */
     }
     
-    /* Responsive Game Keyboard */
     .game-container { padding: 1rem; gap: 1.5rem; }
-    .word-target { font-size: 2rem; }
-    .key { width: 35px; height: 40px; font-size: 0.9rem; }
-    .key-row { gap: 0.2rem; }
-}
-
-@media (max-width: 400px) {
-    .key { width: 28px; height: 35px; font-size: 0.8rem; }
 }
 
 .mobile-menu-overlay {
@@ -2769,6 +2611,7 @@ html:not([data-view-mode="clean"]) .appearance-control { display: none; }
 
 /* Interactive Lab — Reflex Test */
 .reflex-game {
+    gap: 1.2rem;
     padding: clamp(1.2rem, 3vw, 2rem);
 }
 .reflex-intro {
