@@ -326,153 +326,39 @@
                                         </div>
                                 </div>
 
-                                <!-- Box 4: E-Commerce -->
-                                <div class="swiper-slide project-card data-card">
-                                    <div class="card-image-wrapper">
-                                        <img src="assets/projects/ecommerce.png" alt="E-Commerce API" class="card-image" loading="lazy">
-                                    </div>
-                                    <div class="card-content">
-                                        <div class="project-header">
-                                            <i class="fas fa-shield-alt accent-icon"></i>
-                                            <h3 class="project-title">Secure E-Commerce API</h3>
-                                        </div>
-                                    <p class="project-desc">A backend-focused commerce project exploring payment integration and inventory workflows. The implementation is presented as a software project rather than a live production service.</p>
-                                    <div class="tech-stack code-text">
-                                        <span class="data-badge">Node.js</span>
-                                        <span class="data-badge">Daraja API</span>
-                                    </div>
-                                    </div>
-                                </div>
-                            </div> <!-- End swiper-wrapper -->
+                                 <!-- End swiper-wrapper -->
                         </div> <!-- End project-swiper -->
                         </div> <!-- End projects-layout -->
                     </div> <!-- End section-container -->
                 </section>
-                <!-- Interactive Lab: Signal Sprint and Debug the Code -->
+                <!-- Interactive Lab: Reflex Test -->
                 <section id="uplink" class="game-section">
                     <div class="section-container">
-                        <h2 class="section-heading gsap-fade-up"><span class="code-text">05.</span> Interactive Lab</h2>
-                        
-                        <div class="game-container data-card gsap-fade-up">
-                            <div class="signal-sprint-heading">
-                                <p class="debug-eyebrow code-text">CHALLENGE 01 / TYPING</p>
-                                <h3>Signal Sprint</h3>
-                                <p>Build speed and accuracy by completing five words.</p>
+                        <h2 class="section-heading gsap-fade-up"><span class="code-text">05.</span> Reflex Test</h2>
+
+                        <div class="game-container reflex-game data-card gsap-fade-up">
+                            <div class="reflex-intro">
+                                <p class="reflex-eyebrow code-text">REACTION CHALLENGE / 3 ROUNDS</p>
+                                <h3>How quick are your reflexes?</h3>
+                                <p>Wait for the signal. Tap as soon as it appears. Beat your best time across three rounds.</p>
                             </div>
 
-                            <!-- Game Display -->
-                            <div class="game-screen">
-                                <!-- Anime Background Carousel -->
-                                <div class="game-bg-carousel">
-                                    <img src="images/cyberpunk_anime_bg.png" alt="Game Background 1" class="carousel-img img-1">
-                                    <img src="images/hyper_anime_avatar.png" alt="Game Background 2" class="carousel-img img-2">
-                                    <img src="images/hyper_anime_male.png" alt="Game Background 3" class="carousel-img img-3">
-                                    <div class="carousel-overlay"></div>
-                                </div>
-                                
-                                <div class="game-content-layer">
-                                    <div class="game-header">
-                                        <span class="game-status code-text">READY TO PLAY</span>
-                                        <span class="game-score code-text">WPM: <span id="wpm-display">0</span></span>
-                                    </div>
-                                    
-                                    <!-- View 1: Registration -->
-                                    <div id="game-registration" class="game-body" style="flex-direction: column; gap: 1rem; text-align: center;">
-                                        <div class="code-text" style="color: var(--text-muted);">Enter a name to start your typing challenge:</div>
-                                        <input type="text" id="player-name-input" class="cyber-input hover-sound-input" placeholder="Your name" autocomplete="off" style="text-align: center; font-size: 1.5rem; letter-spacing: 2px;">
-                                        <button id="begin-uplink-btn" class="btn btn-primary magnetic-btn hover-sound" style="width: 100%;">Start challenge</button>
-                                    </div>
-
-                                    <!-- View 2: Active Game (Hidden initially) -->
-                                    <div id="game-active-ui" style="display: none; width: 100%;">
-                                        <div class="game-body">
-                                            <div class="word-target" id="target-word">START</div>
-                                            <div class="word-input" id="typed-word"></div>
-                                        </div>
-                                        <div class="game-instructions code-text">Type each word as accurately as you can. Complete five words to finish.</div>
-
-                                    <div id="reward-container" style="display:none; margin-top:1.5rem; width:100%; flex-direction: column; gap: 0.5rem;">
-                                        <button id="reward-btn" class="btn btn-primary magnetic-btn hover-sound" style="width:100%; border:1px solid var(--accent-green);" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
-                                            View contact details
-                                        </button>
-                                        <button id="restart-game-btn" class="btn btn-secondary magnetic-btn hover-sound" style="width:100%;">
-                                            Try again
-                                        </button>
-                                        <button id="exit-game-btn" class="btn btn-secondary magnetic-btn hover-sound" style="width:100%;">
-                                            Exit challenge
-                                        </button>
-                                    </div>
-                                    </div> <!-- End View 2 -->
-                                </div>
+                            <div class="reflex-panel">
+                                <p id="reflex-status" class="reflex-status code-text" role="status" aria-live="polite">Ready when you are.</p>
+                                <button id="reflex-target" class="reflex-target" type="button" data-state="idle">Start test</button>
+                                <p class="reflex-hint">Do not tap until the signal turns green.</p>
                             </div>
 
-                            <!-- Glassmorphic Keyboard -->
-                            <div class="keyboard-container">
-                                <div class="key-row">
-                                    <div class="key" data-key="q">Q</div>
-                                    <div class="key" data-key="w">W</div>
-                                    <div class="key" data-key="e">E</div>
-                                    <div class="key" data-key="r">R</div>
-                                    <div class="key" data-key="t">T</div>
-                                    <div class="key" data-key="y">Y</div>
-                                    <div class="key" data-key="u">U</div>
-                                    <div class="key" data-key="i">I</div>
-                                    <div class="key" data-key="o">O</div>
-                                    <div class="key" data-key="p">P</div>
-                                </div>
-                                <div class="key-row">
-                                    <div class="key" data-key="a">A</div>
-                                    <div class="key" data-key="s">S</div>
-                                    <div class="key" data-key="d">D</div>
-                                    <div class="key" data-key="f">F</div>
-                                    <div class="key" data-key="g">G</div>
-                                    <div class="key" data-key="h">H</div>
-                                    <div class="key" data-key="j">J</div>
-                                    <div class="key" data-key="k">K</div>
-                                    <div class="key" data-key="l">L</div>
-                                </div>
-                                <div class="key-row">
-                                    <div class="key" data-key="z">Z</div>
-                                    <div class="key" data-key="x">X</div>
-                                    <div class="key" data-key="c">C</div>
-                                    <div class="key" data-key="v">V</div>
-                                    <div class="key" data-key="b">B</div>
-                                    <div class="key" data-key="n">N</div>
-                                    <div class="key" data-key="m">M</div>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        <div class="debug-challenge data-card" aria-labelledby="debug-title">
-                            <div class="debug-challenge-heading">
-                                <div>
-                                    <p class="debug-eyebrow code-text">CHALLENGE 02 / CODE REVIEW</p>
-                                    <h3 id="debug-title">Debug the Code</h3>
-                                    <p>Read the snippet, find the bug, and choose the correct fix.</p>
-                                </div>
-                                <div class="debug-score code-text" aria-live="polite">SCORE <span id="debug-score">0</span> / <span id="debug-total">3</span></div>
-                            </div>
-                            <div class="debug-question">
-                                <div class="debug-question-meta code-text"><span id="debug-question-number">QUESTION 01</span><span>JAVASCRIPT</span></div>
-                                <pre class="debug-code"><code id="debug-code" aria-live="polite"></code></pre>
-                                <p id="debug-prompt" class="debug-prompt"></p>
-                                <div id="debug-options" class="debug-options">
-                                    <button type="button" class="debug-option" data-answer="0"></button>
-                                    <button type="button" class="debug-option" data-answer="1"></button>
-                                    <button type="button" class="debug-option" data-answer="2"></button>
-                                </div>
-                                <p id="debug-feedback" class="debug-feedback" role="status" aria-live="polite">Choose an answer to check your understanding.</p>
-                                <div class="debug-actions">
-                                    <button type="button" id="debug-next" class="btn btn-primary" disabled>Next question</button>
-                                    <button type="button" id="debug-restart" class="btn btn-secondary" hidden>Restart challenge</button>
-                                </div>
+                            <div class="reflex-stats" aria-live="polite">
+                                <div class="reflex-stat"><span class="code-text">ROUND</span><strong id="reflex-round">0 / 3</strong></div>
+                                <div class="reflex-stat"><span class="code-text">LAST TIME</span><strong id="reflex-last">—</strong></div>
+                                <div class="reflex-stat"><span class="code-text">AVERAGE</span><strong id="reflex-average">—</strong></div>
+                                <div class="reflex-stat"><span class="code-text">BEST</span><strong id="reflex-best">—</strong></div>
                             </div>
                         </div>
                     </div>
                 </section>
 
-                <!-- Contact Section -->
                 <section id="contact" class="contact-section">
                     <div class="section-container text-center">
                         <h2 class="section-heading centered gsap-fade-up"><span class="code-text">06.</span> Establish Connection</h2>
@@ -535,6 +421,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
-    <script src="portfolio.js?v=10"></script>
+    <script src="portfolio.js?v=11"></script>
 </body>
 </html>
