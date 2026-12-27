@@ -103,6 +103,9 @@ function runBootSequence() {
         return;
     }
 
+    if (bootScreen) bootScreen.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+
     let delay = 0;
     lines.forEach((line) => {
         setTimeout(() => {
@@ -122,7 +125,7 @@ function runBootSequence() {
     }, delay + 500);
 }
 
-document.body.style.overflow = 'hidden';
+// Keep the document usable if an optional animation dependency fails to load.
 window.addEventListener('load', runBootSequence);
 
 
