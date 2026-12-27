@@ -493,7 +493,7 @@ setInterval(drawRain, 33);
 
     const renderStats = (last = null) => {
         roundDisplay.textContent = round + ' / ' + totalRounds;
-        lastDisplay.textContent = last === null ? '—' : last + ' ms';
+        lastDisplay.textContent = last === null ? '—' : (typeof last === 'number' ? last + ' ms' : last);
         const average = results.length
             ? Math.round(results.reduce((sum, value) => sum + value, 0) / results.length)
             : null;
