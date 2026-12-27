@@ -463,332 +463,122 @@ function drawRain() {
 setInterval(drawRain, 33);
 
 // ==========================================
-// 8. Interactive Lab: Signal Sprint
+// 8. Interactive Lab: Reflex Test
 // ==========================================
-const words = ["REACT", "PYTHON", "WEBSOCKETS", "FINTECH", "ENCRYPTION", "SECURITY", "NODEJS", "ALGORITHM", "DATABASE", "FRONTEND"];
-let currentWord = "";
-let typedWord = "";
-let wpm = 0;
-let isPlaying = false;
-let startTime = 0;
-let wordsCompleted = 0;
-let charactersCompleted = 0;
+(() => {
+    const target = document.getElementById('reflex-target');
+    const status = document.getElementById('reflex-status');
+    const roundDisplay = document.getElementById('reflex-round');
+    const lastDisplay = document.getElementById('reflex-last');
+    const averageDisplay = document.getElementById('reflex-average');
+    const bestDisplay = document.getElementById('reflex-best');
 
-const targetWordEl = document.getElementById('target-word');
-const typedWordEl = document.getElementById('typed-word');
-const wpmDisplay = document.getElementById('wpm-display');
-const gameStatus = document.querySelector('.game-status');
-const keys = document.querySelectorAll('.key');
+    if (!target || !status || !roundDisplay || !lastDisplay || !averageDisplay || !bestDisplay) return;
 
-// Registration UI Elements
-const gameRegistration = document.getElementById('game-registration');
-const gameActiveUI = document.getElementById('game-active-ui');
-const playerNameInput = document.getElementById('player-name-input');
-const beginUplinkBtn = document.getElementById('begin-uplink-btn');
-let playerName = "";
+    const totalRounds = 3;
+    let round = 0;
+    let state = 'idle';
+    let signalAt = 0;
+    let waitTimer = null;
+    let nextRoundTimer = null;
+    let results = [];
+    let best = null;
 
-if (beginUplinkBtn) {
-    beginUplinkBtn.addEventListener('click', () => {
-        if(playerNameInput.value.trim() !== "") {
-            playerName = playerNameInput.value.trim().toUpperCase();
-            gameRegistration.style.display = 'none';
-            gameActiveUI.style.display = 'block';
-            gameStatus.textContent = `READY — ${playerName}`;
-            if(soundEnabled) playHoverSound();
-            startNewWord();
+    const clearTimers = () => {
+        if (waitTimer !== null) window.clearTimeout(waitTimer);
+        if (nextRoundTimer !== null) window.clearTimeout(nextRoundTimer);
+        waitTimer = null;
+        nextRoundTimer = null;
+    };
+
+    const renderStats = (last = null) => {
+        roundDisplay.textContent = round + ' / ' + totalRounds;
+        lastDisplay.textContent = last === null ? '—' : last + ' ms';
+        const average = results.length
+            ? Math.round(results.reduce((sum, value) => sum + value, 0) / results.length)
+            : null;
+        averageDisplay.textContent = average === null ? '—' : average + ' ms';
+        bestDisplay.textContent = best === null ? '—' : best + ' ms';
+    };
+
+    const finishGame = () => {
+        state = 'complete';
+        target.dataset.state = 'complete';
+        target.textContent = 'Play again';
+        status.textContent = results.length
+            ? 'Test complete. Your average was ' + Math.round(results.reduce((sum, value) => sum + value, 0) / results.length) + ' ms.'
+            : 'All three rounds were false starts. Give it another try.';
+        renderStats();
+    };
+
+    const scheduleRound = () => {
+        clearTimers();
+        state = 'waiting';
+        target.dataset.state = 'waiting';
+        target.textContent = 'Wait for green';
+        target.disabled = false;
+        status.textContent = 'Stay ready. Do not tap yet.';
+        waitTimer = window.setTimeout(() => {
+            if (state !== 'waiting') return;
+            state = 'ready';
+            signalAt = performance.now();
+            target.dataset.state = 'ready';
+            target.textContent = 'TAP NOW';
+            status.textContent = 'NOW — tap the signal.';
+        }, 1400 + Math.random() * 2200);
+    };
+
+    const startGame = () => {
+        clearTimers();
+        round = 0;
+        results = [];
+        renderStats();
+        scheduleRound();
+    };
+
+    target.addEventListener('click', () => {
+        if (state === 'idle' || state === 'complete') {
+            startGame();
+            return;
         }
-    });
-}
 
-function startNewWord() {
-    currentWord = words[Math.floor(Math.random() * words.length)];
-    typedWord = "";
-    targetWordEl.textContent = currentWord;
-    typedWordEl.textContent = typedWord;
-}
-
-// Core Game Logic Handler
-function handleGameKey(keyChar) {
-    // Block input if game hasn't started yet
-    if(!playerName) return;
-
-    if (keyChar === "backspace") {
-        typedWord = typedWord.slice(0, -1);
-        typedWordEl.textContent = typedWord;
-        return;
-    }
-
-    if (keyChar.length === 1 && keyChar.match(/[a-z]/i)) {
-        if (!isPlaying) {
-            isPlaying = true;
-            startTime = Date.now();
-            gameStatus.textContent = `CHALLENGE IN PROGRESS — ${playerName}`;
-            gameStatus.style.color = "var(--term-yellow)";
-        }
-
-        const expectedChar = currentWord[typedWord.length]?.toLowerCase();
-        
-        if (keyChar === expectedChar) {
-            typedWord += keyChar.toUpperCase();
-            typedWordEl.textContent = typedWord;
-            typedWordEl.style.color = "var(--accent-blue)";
-            
-            if (typedWord === currentWord) {
-                wordsCompleted++;
-                const timeElapsedMinutes = (Date.now() - startTime) / 60000;
-                charactersCompleted += currentWord.length;
-                wpm = Math.floor((charactersCompleted / 5) / timeElapsedMinutes);
-                
-                wpmDisplay.textContent = wpm;
-                typedWordEl.style.color = "var(--term-green)";
-                
-                // Complete the five-word typing challenge
-                if (wordsCompleted === 5) {
-                    triggerMainframeHack();
-                } else {
-                    setTimeout(startNewWord, 300);
-                }
-            }
+        if (state === 'waiting') {
+            clearTimers();
+            round++;
+            state = 'result';
+            target.dataset.state = 'early';
+            target.textContent = 'Too early';
+            status.textContent = 'False start. Wait for the green signal next round.';
+            renderStats('False start');
+        } else if (state === 'ready') {
+            const reaction = Math.round(performance.now() - signalAt);
+            round++;
+            results.push(reaction);
+            best = best === null ? reaction : Math.min(best, reaction);
+            state = 'result';
+            target.dataset.state = 'result';
+            target.textContent = reaction + ' ms';
+            status.textContent = reaction < 200
+                ? 'Excellent reflexes. That was fast.'
+                : 'Recorded. Get ready for the next round.';
+            renderStats(reaction);
+            if (typeof soundEnabled !== 'undefined' && soundEnabled && typeof playUiTick === 'function') playUiTick();
         } else {
-            typedWordEl.style.color = "var(--term-red)";
+            return;
         }
-    }
-}
 
-function triggerMainframeHack() {
-    isPlaying = false;
-    gameStatus.textContent = "CHALLENGE COMPLETE";
-    gameStatus.style.color = "var(--accent-green)";
-    if (soundEnabled) playUiTick();
-
-    targetWordEl.textContent = "WELL DONE";
-    typedWordEl.textContent = playerName + " — 5 WORDS COMPLETED";
-    targetWordEl.style.fontSize = "2rem";
-    const rewardContainer = document.getElementById('reward-container');
-    if (rewardContainer) rewardContainer.style.display = "flex";
-}
-
-// Restart Game Button Logic
-const restartGameBtn = document.getElementById('restart-game-btn');
-if (restartGameBtn) {
-    restartGameBtn.addEventListener('click', () => {
-        document.getElementById('reward-container').style.display = "none";
-        wordsCompleted = 0;
-        charactersCompleted = 0;
-        wpm = 0;
-        isPlaying = false;
-        startTime = 0;
-        wpmDisplay.textContent = wpm;
-        gameStatus.textContent = `READY — ${playerName}`;
-        gameStatus.style.color = "var(--text-muted)";
-        targetWordEl.style.fontSize = ""; // reset size
-        startNewWord();
-    });
-}
-
-// Exit Game Button Logic
-const exitGameBtn = document.getElementById('exit-game-btn');
-if (exitGameBtn) {
-    exitGameBtn.addEventListener('click', () => {
-        document.getElementById('reward-container').style.display = "none";
-        wordsCompleted = 0;
-        wpm = 0;
-        isPlaying = false;
-        startTime = 0;
-        wpmDisplay.textContent = wpm;
-        gameStatus.textContent = "READY TO PLAY";
-        gameStatus.style.color = "";
-        playerName = "";
-        document.getElementById('player-name-input').value = "";
-        document.getElementById('game-active-ui').style.display = 'none';
-        document.getElementById('game-registration').style.display = 'flex';
-        targetWordEl.style.fontSize = ""; // reset size
-    });
-}
-
-// Physical Keyboard Listener
-window.addEventListener('keydown', (e) => {
-    if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
-
-    const keyChar = e.key.toLowerCase();
-    const virtualKey = document.querySelector(`.key[data-key="${keyChar}"]`);
-    
-    if (virtualKey) {
-        virtualKey.classList.add('active');
-        if(soundEnabled) playUiTick();
-    }
-    
-    handleGameKey(keyChar);
-});
-
-window.addEventListener('keyup', (e) => {
-    const keyChar = e.key.toLowerCase();
-    const virtualKey = document.querySelector(`.key[data-key="${keyChar}"]`);
-    if (virtualKey) {
-        virtualKey.classList.remove('active');
-    }
-});
-
-// On-Screen Keyboard Listener (Click & Touch)
-keys.forEach(key => {
-    // Mouse Events
-    key.addEventListener('mousedown', (e) => {
-        e.preventDefault(); // Prevent text selection
-        const keyChar = key.getAttribute('data-key');
-        key.classList.add('active');
-        if(soundEnabled) playUiTick();
-        handleGameKey(keyChar);
-    });
-    
-    key.addEventListener('mouseup', () => {
-        key.classList.remove('active');
-    });
-    
-    key.addEventListener('mouseleave', () => {
-        key.classList.remove('active');
-    });
-
-    // Touch Events (Mobile)
-    key.addEventListener('touchstart', (e) => {
-        e.preventDefault();
-        const keyChar = key.getAttribute('data-key');
-        key.classList.add('active');
-        if(soundEnabled) playUiTick();
-        handleGameKey(keyChar);
-    });
-    
-    key.addEventListener('touchend', () => {
-        key.classList.remove('active');
-    });
-});
-
-// ==========================================
-// 8B. Debug the Code challenge
-// ==========================================
-const debugChallenges = [
-    {
-        code: 'const total = 10;\n total = total + 5;\nconsole.log(total);',
-        prompt: 'Why does this code throw an error?',
-        options: [
-            'A const variable cannot be reassigned.',
-            'console.log cannot print numbers.',
-            'The addition operator is invalid.'
-        ],
-        answer: 0,
-        explanation: 'Correct. A const binding cannot be reassigned. Use let when the value needs to change.'
-    },
-    {
-        code: 'const user = { name: "Nuel" };\nuser.name = "Emmanuel";\nconsole.log(user.name);',
-        prompt: 'What happens when this code runs?',
-        options: [
-            'It throws because user is declared with const.',
-            'It prints Emmanuel.',
-            'It prints Nuel.'
-        ],
-        answer: 1,
-        explanation: 'Correct. const prevents reassignment of the object binding, but its properties can still be changed.'
-    },
-    {
-        code: 'const numbers = [1, 2, 3];\nconst doubled = numbers.map(n => { n * 2 });',
-        prompt: 'Why does doubled contain undefined values?',
-        options: [
-            'map() cannot be used with arrow functions.',
-            'The callback needs an explicit return inside its block body.',
-            'The array must contain strings.'
-        ],
-        answer: 1,
-        explanation: 'Correct. An arrow function with braces needs an explicit return statement.'
-    }
-];
-const debugCodeEl = document.getElementById('debug-code');
-const debugPromptEl = document.getElementById('debug-prompt');
-const debugOptionsEl = document.getElementById('debug-options');
-const debugFeedbackEl = document.getElementById('debug-feedback');
-const debugScoreEl = document.getElementById('debug-score');
-const debugTotalEl = document.getElementById('debug-total');
-const debugQuestionNumberEl = document.getElementById('debug-question-number');
-const debugNextBtn = document.getElementById('debug-next');
-const debugRestartBtn = document.getElementById('debug-restart');
-let debugQuestionIndex = 0;
-let debugScore = 0;
-let debugAnswered = false;
-
-function renderDebugQuestion() {
-    if (!debugCodeEl || !debugOptionsEl) return;
-    const challenge = debugChallenges[debugQuestionIndex];
-    debugQuestionNumberEl.textContent = 'QUESTION ' + String(debugQuestionIndex + 1).padStart(2, '0');
-    debugCodeEl.textContent = challenge.code;
-    debugPromptEl.textContent = challenge.prompt;
-    debugOptionsEl.querySelectorAll('.debug-option').forEach((button, index) => {
-        button.textContent = challenge.options[index];
-        button.disabled = false;
-        button.classList.remove('is-correct', 'is-incorrect');
-        button.hidden = !challenge.options[index];
-    });
-    debugFeedbackEl.textContent = 'Choose an answer to check your understanding.';
-    debugFeedbackEl.className = 'debug-feedback';
-    debugNextBtn.disabled = true;
-    debugNextBtn.textContent = debugQuestionIndex === debugChallenges.length - 1 ? 'See results' : 'Next question';
-    debugNextBtn.hidden = false;
-    debugRestartBtn.hidden = true;
-    debugAnswered = false;
-    debugTotalEl.textContent = debugChallenges.length;
-    debugScoreEl.textContent = debugScore;
-}
-
-if (debugOptionsEl) {
-    debugOptionsEl.addEventListener('click', (event) => {
-        const button = event.target.closest('.debug-option');
-        if (!button || debugAnswered) return;
-        const challenge = debugChallenges[debugQuestionIndex];
-        const selectedAnswer = Number(button.dataset.answer);
-        debugAnswered = true;
-        const correct = selectedAnswer === challenge.answer;
-        if (correct) debugScore++;
-        debugOptionsEl.querySelectorAll('.debug-option').forEach((option, index) => {
-            option.disabled = true;
-            if (index === challenge.answer) option.classList.add('is-correct');
-            else if (index === selectedAnswer) option.classList.add('is-incorrect');
-        });
-        debugScoreEl.textContent = debugScore;
-        debugFeedbackEl.textContent = (correct ? 'Correct. ' : 'Not quite. ') + challenge.explanation;
-        debugFeedbackEl.className = 'debug-feedback ' + (correct ? 'is-correct' : 'is-incorrect');
-        debugNextBtn.disabled = false;
-        if (soundEnabled) playUiTick();
-    });
-}
-
-if (debugNextBtn) {
-    debugNextBtn.addEventListener('click', () => {
-        if (!debugAnswered) return;
-        if (debugQuestionIndex < debugChallenges.length - 1) {
-            debugQuestionIndex++;
-            renderDebugQuestion();
+        if (round >= totalRounds) {
+            nextRoundTimer = window.setTimeout(finishGame, 900);
         } else {
-            debugPromptEl.textContent = 'Challenge complete. You scored ' + debugScore + ' out of ' + debugChallenges.length + '.';
-            debugCodeEl.textContent = '/* Keep learning. Keep shipping. */';
-            debugOptionsEl.hidden = true;
-            debugFeedbackEl.textContent = debugScore === debugChallenges.length
-                ? 'Perfect score. You caught every bug.'
-                : 'Review the explanations and run the challenge again to improve your score.';
-            debugFeedbackEl.className = 'debug-feedback';
-            debugNextBtn.hidden = true;
-            debugRestartBtn.hidden = false;
+            nextRoundTimer = window.setTimeout(scheduleRound, 1100);
         }
     });
-}
 
-if (debugRestartBtn) {
-    debugRestartBtn.addEventListener('click', () => {
-        debugQuestionIndex = 0;
-        debugScore = 0;
-        debugOptionsEl.hidden = false;
-        renderDebugQuestion();
-    });
-}
-if (debugChallenges.length && debugCodeEl) renderDebugQuestion();
-
+    renderStats();
+})();
+ 
 // ==========================================
+
 // 9. Theme Switcher Engine & Mobile Menu
 // ==========================================
 const themeOptions = document.querySelectorAll('.theme-option');
