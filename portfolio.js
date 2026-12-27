@@ -463,7 +463,7 @@ function drawRain() {
 setInterval(drawRain, 33);
 
 // ==========================================
-// 8. Terminal Uplink Game Logic & Controls
+// 8. Interactive Lab: Signal Sprint
 // ==========================================
 const words = ["REACT", "PYTHON", "WEBSOCKETS", "FINTECH", "ENCRYPTION", "SECURITY", "NODEJS", "ALGORITHM", "DATABASE", "FRONTEND"];
 let currentWord = "";
@@ -492,7 +492,7 @@ if (beginUplinkBtn) {
             playerName = playerNameInput.value.trim().toUpperCase();
             gameRegistration.style.display = 'none';
             gameActiveUI.style.display = 'block';
-            gameStatus.textContent = `> AWAITING_INPUT [USER: ${playerName}]`;
+            gameStatus.textContent = `READY — ${playerName}`;
             if(soundEnabled) playHoverSound();
             startNewWord();
         }
@@ -521,7 +521,7 @@ function handleGameKey(keyChar) {
         if (!isPlaying) {
             isPlaying = true;
             startTime = Date.now();
-            gameStatus.textContent = `> HACK_IN_PROGRESS [USER: ${playerName}]`;
+            gameStatus.textContent = `CHALLENGE IN PROGRESS — ${playerName}`;
             gameStatus.style.color = "var(--term-yellow)";
         }
 
@@ -541,7 +541,7 @@ function handleGameKey(keyChar) {
                 wpmDisplay.textContent = wpm;
                 typedWordEl.style.color = "var(--term-green)";
                 
-                // EASTER EGG: MAINFRAME HACKED
+                // Complete the five-word typing challenge
                 if (wordsCompleted === 5) {
                     triggerMainframeHack();
                 } else {
@@ -561,22 +561,20 @@ function triggerMainframeHack() {
     
     // 1. Violent Glitch
     glitchOverlay.classList.add('active');
-    gameStatus.textContent = "> SYSTEM_FAILURE...";
+    gameStatus.textContent = "CHALLENGE COMPLETE";
     gameStatus.style.color = "var(--term-red)";
     if(soundEnabled) playUiTick(); // harsh sound
     
     setTimeout(() => {
-        // 2. Override Theme to Cyber Hacker
-        document.documentElement.setAttribute('data-theme', 'cyber');
-        localStorage.setItem('portfolio-theme', 'cyber');
+        // Keep the visitor’s selected appearance unchanged.
         
         // 3. Remove Glitch, Show Reward
         glitchOverlay.classList.remove('active');
-        gameStatus.textContent = "> ACCESS GRANTED.";
+        gameStatus.textContent = "SIGNAL SPRINT COMPLETE";
         gameStatus.style.color = "var(--term-green)";
         
-        targetWordEl.textContent = `YOU ARE AN ARTIST`;
-        typedWordEl.textContent = `${playerName}`;
+        targetWordEl.textContent = `WELL DONE`;
+        typedWordEl.textContent = `${playerName} — 5 WORDS COMPLETED`;
         targetWordEl.style.fontSize = "2rem"; // shrink slightly to fit
         
         rewardContainer.style.display = "flex";
@@ -590,8 +588,10 @@ if (restartGameBtn) {
         document.getElementById('reward-container').style.display = "none";
         wordsCompleted = 0;
         wpm = 0;
+        isPlaying = false;
+        startTime = 0;
         wpmDisplay.textContent = wpm;
-        gameStatus.textContent = `> AWAITING_INPUT [USER: ${playerName}]`;
+        gameStatus.textContent = `READY — ${playerName}`;
         gameStatus.style.color = "var(--text-muted)";
         targetWordEl.style.fontSize = ""; // reset size
         startNewWord();
@@ -605,7 +605,11 @@ if (exitGameBtn) {
         document.getElementById('reward-container').style.display = "none";
         wordsCompleted = 0;
         wpm = 0;
+        isPlaying = false;
+        startTime = 0;
         wpmDisplay.textContent = wpm;
+        gameStatus.textContent = "READY TO PLAY";
+        gameStatus.style.color = "";
         playerName = "";
         document.getElementById('player-name-input').value = "";
         document.getElementById('game-active-ui').style.display = 'none';
@@ -669,6 +673,132 @@ keys.forEach(key => {
         key.classList.remove('active');
     });
 });
+
+// ==========================================
+// 8B. Debug the Code challenge
+// ==========================================
+const debugChallenges = [
+    {
+        code: 'const total = 10;\\n total = total + 5;\\nconsole.log(total);',
+        prompt: 'Why does this code throw an error?',
+        options: [
+            'A const variable cannot be reassigned.',
+            'console.log cannot print numbers.',
+            'The addition operator is invalid.'
+        ],
+        answer: 0,
+        explanation: 'Correct. A const binding cannot be reassigned. Use let when the value needs to change.'
+    },
+    {
+        code: 'const user = { name: "Nuel" };\\nuser.name = "Emmanuel";\\nconsole.log(user.name);',
+        prompt: 'What happens when this code runs?',
+        options: [
+            'It throws because user is declared with const.',
+            'It prints Emmanuel.',
+            'It prints Nuel.'
+        ],
+        answer: 1,
+        explanation: 'Correct. const prevents reassignment of the object binding, but its properties can still be changed.'
+    },
+    {
+        code: 'const numbers = [1, 2, 3];\\nconst doubled = numbers.map(n => { n * 2 });',
+        prompt: 'Why does doubled contain undefined values?',
+        options: [
+            'map() cannot be used with arrow functions.',
+            'The callback needs an explicit return inside its block body.',
+            'The array must contain strings.'
+        ],
+        answer: 1,
+        explanation: 'Correct. An arrow function with braces needs an explicit return statement.'
+    }
+];
+const debugCodeEl = document.getElementById('debug-code');
+const debugPromptEl = document.getElementById('debug-prompt');
+const debugOptionsEl = document.getElementById('debug-options');
+const debugFeedbackEl = document.getElementById('debug-feedback');
+const debugScoreEl = document.getElementById('debug-score');
+const debugTotalEl = document.getElementById('debug-total');
+const debugQuestionNumberEl = document.getElementById('debug-question-number');
+const debugNextBtn = document.getElementById('debug-next');
+const debugRestartBtn = document.getElementById('debug-restart');
+let debugQuestionIndex = 0;
+let debugScore = 0;
+let debugAnswered = false;
+
+function renderDebugQuestion() {
+    if (!debugCodeEl || !debugOptionsEl) return;
+    const challenge = debugChallenges[debugQuestionIndex];
+    debugQuestionNumberEl.textContent = 'QUESTION ' + String(debugQuestionIndex + 1).padStart(2, '0');
+    debugCodeEl.textContent = challenge.code;
+    debugPromptEl.textContent = challenge.prompt;
+    debugOptionsEl.querySelectorAll('.debug-option').forEach((button, index) => {
+        button.textContent = challenge.options[index];
+        button.disabled = false;
+        button.classList.remove('is-correct', 'is-incorrect');
+        button.hidden = !challenge.options[index];
+    });
+    debugFeedbackEl.textContent = 'Choose an answer to check your understanding.';
+    debugFeedbackEl.className = 'debug-feedback';
+    debugNextBtn.disabled = true;
+    debugNextBtn.textContent = debugQuestionIndex === debugChallenges.length - 1 ? 'See results' : 'Next question';
+    debugNextBtn.hidden = false;
+    debugRestartBtn.hidden = true;
+    debugAnswered = false;
+    debugTotalEl.textContent = debugChallenges.length;
+    debugScoreEl.textContent = debugScore;
+}
+
+if (debugOptionsEl) {
+    debugOptionsEl.addEventListener('click', (event) => {
+        const button = event.target.closest('.debug-option');
+        if (!button || debugAnswered) return;
+        const challenge = debugChallenges[debugQuestionIndex];
+        const selectedAnswer = Number(button.dataset.answer);
+        debugAnswered = true;
+        const correct = selectedAnswer === challenge.answer;
+        if (correct) debugScore++;
+        debugOptionsEl.querySelectorAll('.debug-option').forEach((option, index) => {
+            option.disabled = true;
+            if (index === challenge.answer) option.classList.add('is-correct');
+            else if (index === selectedAnswer) option.classList.add('is-incorrect');
+        });
+        debugScoreEl.textContent = debugScore;
+        debugFeedbackEl.textContent = (correct ? 'Correct. ' : 'Not quite. ') + challenge.explanation;
+        debugFeedbackEl.className = 'debug-feedback ' + (correct ? 'is-correct' : 'is-incorrect');
+        debugNextBtn.disabled = false;
+        if (soundEnabled) playUiTick();
+    });
+}
+
+if (debugNextBtn) {
+    debugNextBtn.addEventListener('click', () => {
+        if (!debugAnswered) return;
+        if (debugQuestionIndex < debugChallenges.length - 1) {
+            debugQuestionIndex++;
+            renderDebugQuestion();
+        } else {
+            debugPromptEl.textContent = 'Challenge complete. You scored ' + debugScore + ' out of ' + debugChallenges.length + '.';
+            debugCodeEl.textContent = '/* Keep learning. Keep shipping. */';
+            debugOptionsEl.hidden = true;
+            debugFeedbackEl.textContent = debugScore === debugChallenges.length
+                ? 'Perfect score. You caught every bug.'
+                : 'Review the explanations and run the challenge again to improve your score.';
+            debugFeedbackEl.className = 'debug-feedback';
+            debugNextBtn.hidden = true;
+            debugRestartBtn.hidden = false;
+        }
+    });
+}
+
+if (debugRestartBtn) {
+    debugRestartBtn.addEventListener('click', () => {
+        debugQuestionIndex = 0;
+        debugScore = 0;
+        debugOptionsEl.hidden = false;
+        renderDebugQuestion();
+    });
+}
+if (debugChallenges.length && debugCodeEl) renderDebugQuestion();
 
 // ==========================================
 // 9. Theme Switcher Engine & Mobile Menu
