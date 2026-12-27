@@ -90,6 +90,14 @@ const lines = [
 function runBootSequence() {
     // Clean view prioritizes immediate access to the portfolio content.
     if (document.documentElement.getAttribute('data-view-mode') === 'clean') {
+        // Clean mode skips the boot/GSAP sequence, so explicitly reveal elements
+        // whose default CSS state is hidden for animation.
+        document.querySelectorAll('.gsap-fade-up, .gsap-fade-left, .gsap-fade-right, .gsap-stagger')
+            .forEach((element) => {
+                element.style.visibility = 'visible';
+                element.style.opacity = '1';
+                element.style.transform = 'none';
+            });
         if (bootScreen) bootScreen.style.display = 'none';
         document.body.style.overflow = 'auto';
         return;
