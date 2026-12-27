@@ -690,17 +690,74 @@ if (savedTheme) {
 // 10. 3D Stacked Card Deck (Swiper.js)
 // ==========================================
 if (typeof Swiper !== 'undefined') {
-    const projectSwiper = new Swiper('.project-swiper', {
-        effect: 'cards',
-        grabCursor: true,
-        autoHeight: true,
-        cardsEffect: {
-            perSlideOffset: 12,
-            perSlideRotate: 4,
-            rotate: true,
-            slideShadows: true,
-        },
-    });
+    const projectSwiperElement = document.querySelector('.project-swiper');
+
+    if (projectSwiperElement) {
+        const projectSlides = Array.from(projectSwiperElement.querySelectorAll('.project-card'));
+        let projectMeasureFrame;
+
+        // The cards deck needs equal slide dimensions. Size every card to the
+        // tallest real card at the current viewport width, not to a fixed guess.
+        const balanceProjectCards = () => {
+            cancelAnimationFrame(projectMeasureFrame);
+            projectMeasureFrame = requestAnimationFrame(() => {
+                projectSlides.forEach((slide) => {
+                    slide.style.height = 'auto';
+                    slide.style.minHeight = '0';
+                });
+
+                const tallestCard = Math.ceil(Math.max(
+                    0,
+                    ...projectSlides.map((slide) => slide.getBoundingClientRect().height)
+                ));
+
+                if (tallestCard > 0) {
+                    projectSlides.forEach((slide) => {
+                        slide.style.height = tallestCard + 'px';
+                    });
+                }
+
+                if (projectSwiper && !projectSwiper.destroyed) {
+                    projectSwiper.update();
+                }
+            });
+        };
+
+        const projectSwiper = new Swiper(projectSwiperElement, {
+            effect: 'cards',
+            grabCursor: true,
+            autoHeight: false,
+            cardsEffect: {
+                perSlideOffset: 12,
+                perSlideRotate: 4,
+                rotate: true,
+                slideShadows: true,
+            },
+            on: {
+                init: balanceProjectCards,
+                imagesReady: balanceProjectCards,
+                resize: balanceProjectCards,
+                slideChangeTransitionEnd: balanceProjectCards,
+            },
+        });
+
+        window.addEventListener('resize', balanceProjectCards, { passive: true });
+
+        projectSlides.forEach((slide) => {
+            slide.querySelectorAll('img').forEach((img) => {
+                if (!img.complete) {
+                    img.addEventListener('load', balanceProjectCards, { once: true });
+                    img.addEventListener('error', balanceProjectCards, { once: true });
+                }
+            });
+        });
+
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(balanceProjectCards);
+        }
+
+        balanceProjectCards();
+    }
 }
 
 // ==========================================
