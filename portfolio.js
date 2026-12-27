@@ -90,6 +90,7 @@ const lines = [
 function runBootSequence() {
     // Clean view prioritizes immediate access to the portfolio content.
     if (document.documentElement.getAttribute('data-view-mode') === 'clean') {
+        initWordMarquee();
         // Clean mode skips the boot/GSAP sequence, so explicitly reveal elements
         // whose default CSS state is hidden for animation.
         document.querySelectorAll('.gsap-fade-up, .gsap-fade-left, .gsap-fade-right, .gsap-stagger')
@@ -133,6 +134,22 @@ window.addEventListener('load', runBootSequence);
 // 4. GSAP Animations & Magnetic Buttons
 // ==========================================
 gsap.registerPlugin(ScrollTrigger);
+
+// The word ribbon is shared by Showcase and Clean View. Keep it outside
+// the Showcase-only animation sequence so Clean View does not leave it static.
+let wordMarqueeTween = null;
+function initWordMarquee() {
+    const marquee = document.querySelector('.gsap-marquee');
+    if (!marquee || typeof gsap === 'undefined' || wordMarqueeTween) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    wordMarqueeTween = gsap.to(marquee, {
+        xPercent: -50,
+        ease: 'none',
+        duration: 25,
+        repeat: -1
+    });
+}
 
 function initGSAPAnimations() {
     // 4.1 Split Text Hero Title Fake (Without Club Plugin)
@@ -204,16 +221,8 @@ function initGSAPAnimations() {
         );
     });
 
-    // 4.5 Dimensional horizontal word ribbon
-    const marquee = document.querySelector('.gsap-marquee');
-    if (marquee && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        gsap.to(marquee, {
-            xPercent: -50,
-            ease: "none",
-            duration: 25,
-            repeat: -1
-        });
-    }
+    // 4.5 Dimensional horizontal word ribbon (shared with Clean View)
+    initWordMarquee();
 
     // 4.6 Subtle 3D section arrivals. Animate inner content, not section
     // shells, so page height, anchor positions and fixed navigation stay stable.
