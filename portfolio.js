@@ -758,72 +758,61 @@ if (projectSwiperElement && typeof Swiper !== 'undefined') {
 // ==========================================
 const cvProfile = {
     name: "Kimathi Emmanuel Mugendi",
-    role: "Software Engineer | Full-Stack Development, Fintech & SaaS",
-    location: "Kenya",
+    role: "Software Engineer | Full-Stack Development & Trading Systems",
+    location: "Nairobi, Kenya",
     links: [
         "Portfolio: https://enuel.site",
         "GitHub: https://github.com/manuuh117",
         "LinkedIn: https://linkedin.com/in/emmanuel-mugendi-35655636a"
     ],
-    summary: "Software engineer with professional development experience alongside a Software Engineering degree. Builds and maintains web applications, trading workflows and data-driven products, with practical experience across frontend development, backend integration, APIs, real-time communication and deployment.",
+    summary: "Software engineer with professional development experience at EliteScope alongside a Bachelor of Science in Software Engineering. Builds and maintains web applications and trading-platform workflows, with practical experience in frontend development, backend integration, REST and WebSocket APIs, debugging, and deployment. Also develops independent software products, including a privacy-focused M-Pesa statement analytics application.",
     experience: [{
         title: "Software Developer",
         company: "EliteScope",
-        period: "Professional experience alongside university studies",
+        period: "2024 – Present",
         bullets: [
-            "Contribute to the development and maintenance of trading-platform features and user-facing workflows.",
-            "Build and refine frontend interfaces connected to backend services and external APIs.",
-            "Work with real-time market-data and application workflows, including WebSocket-based integrations.",
-            "Investigate application issues involving connection state, contract workflows and data consistency."
+            "Develop and maintain features for trading-focused web applications, including user-facing interfaces and trading workflows.",
+            "Build frontend functionality and connect application interfaces to backend services and external APIs.",
+            "Work with real-time market-data and account workflows using WebSocket-based integrations.",
+            "Investigate and resolve application issues involving connection state, contract handling, asynchronous events and data consistency.",
+            "Contribute to testing, debugging, deployment and ongoing maintenance of software used in live product environments."
         ]
     }],
     skills: [
-        ["Languages", "JavaScript, PHP, HTML5, CSS3"],
-        ["Frontend", "React, Next.js, Bootstrap, Tailwind CSS, responsive web design"],
-        ["Backend", "Node.js, PHP, REST APIs, WebSockets"],
-        ["Authentication", "OAuth 2.0, PKCE, session and token management"],
-        ["Databases", "PostgreSQL, Supabase, Redis, IndexedDB"],
-        ["Payments & integrations", "M-Pesa Daraja API, STK Push, Deriv API, Maps APIs, third-party REST and WebSocket APIs"],
-        ["DevOps & tools", "Docker, Docker Compose, Git, GitHub Actions, Linux, VPS deployment"],
-        ["Engineering", "Real-time systems, asynchronous programming, state management, debugging, error handling and data reconciliation"]
+        ["Programming", "JavaScript, PHP, Python, HTML5, CSS3"],
+        ["Frontend", "React, Next.js, Bootstrap, Tailwind CSS, responsive interface development"],
+        ["Backend & APIs", "Node.js, PHP, REST APIs, WebSockets, third-party API integration"],
+        ["Data & persistence", "PostgreSQL, MySQL, MongoDB, Supabase, IndexedDB"],
+        ["Identity & application state", "OAuth 2.0, PKCE, session management, asynchronous state handling"],
+        ["Tools & delivery", "Git, GitHub, Docker, Linux, CI/CD, VPS deployment"]
     ],
     projects: [
         {
-            name: "Trading Platform Engineering",
-            tech: "JavaScript, PHP/Node.js, WebSockets, Deriv API, OAuth PKCE, Supabase",
-            detail: "Developed trading-platform interfaces and workflows integrating account services, live market data and contract operations. Worked on reliability concerns including stale connections, duplicate contract handling and state reconciliation."
-        },
-        {
             name: "SpendWiser — M-Pesa Statement Analytics",
             tech: "JavaScript, PDF.js, Web Workers, IndexedDB",
-            detail: "Built a browser-based tool that parses and categorises Safaricom M-Pesa PDF statements locally, with transaction visualisation and client-side data handling."
+            detail: "Built a browser-based application that processes Safaricom M-Pesa PDF statements locally, categorises transactions and presents spending insights. Uses Web Workers for PDF processing and IndexedDB for local transaction persistence."
         },
         {
-            name: "Multi-Tenant Trading SaaS",
-            tech: "React, JavaScript, Node.js, Supabase, Docker, REST APIs",
-            detail: "Designed shared application foundations for multiple business tenants, including tenant-specific branding, domains, API configuration, user management and subscription workflows."
-        },
-        {
-            name: "Property Rental Marketplace",
-            tech: "React, Tailwind CSS, Maps API, WhatsApp integration",
-            detail: "Developed marketplace user flows for property listings, saved properties, location discovery and communication between property owners and prospective tenants."
-        },
-        {
-            name: "Tourism & B&B Booking Platform",
-            tech: "Next.js, React, M-Pesa integration, admin/CMS workflows",
-            detail: "Worked on a mobile-first booking experience with destination presentation, image management, dynamic pricing and payment-related workflows."
+            name: "Trading Platform Engineering",
+            tech: "JavaScript, PHP, Node.js, WebSockets, Deriv API",
+            detail: "Contributed to trading-platform interfaces and workflows across market data, account connectivity and contract operations, with attention to real-time state, connection handling and application reliability."
         },
         {
             name: "MarzTech",
-            tech: "Software product development, web applications, APIs and deployment",
-            detail: "Co-founded a software venture focused on delivering practical technology solutions, from requirements analysis and application development to integrations, deployment and ongoing support."
+            tech: "Software product development, web applications, APIs",
+            detail: "Co-founded a software venture focused on practical technology solutions, including product planning, application development, integrations and ongoing technical support."
+        },
+        {
+            name: "New Dawn Escapes & Tours",
+            tech: "Web development, responsive UI, content management",
+            detail: "Developed a responsive travel website presenting destinations and tour experiences through image-led layouts, clear navigation and enquiry-focused user journeys."
         }
     ],
     education: {
         institution: "Zetech University",
         qualification: "Bachelor of Science in Software Engineering",
         status: "Final year",
-        coursework: "Network Engineering, Programming, IT Project Management and User-Centred Design"
+        coursework: "Software development, databases, network engineering, programming, IT project management and user-centred design"
     }
 };
 
@@ -934,91 +923,116 @@ function downloadCV() {
     const pageHeight = doc.internal.pageSize.getHeight();
     const margin = 17;
     const contentWidth = pageWidth - margin * 2;
+    const navy = [20, 37, 55];
+    const ink = [39, 49, 60];
+    const muted = [103, 114, 125];
+    const accent = [39, 112, 145];
     let y = 18;
 
-    const ensureSpace = (height) => {
-        if (y + height > pageHeight - 16) {
-            doc.addPage();
-            y = 18;
-        }
+    const drawPageHeader = () => {
+        doc.setFillColor(...navy);
+        doc.rect(0, 0, pageWidth, 43, "F");
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(20);
+        doc.setTextColor(255, 255, 255);
+        doc.text(cvProfile.name, margin, 17);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9);
+        doc.setTextColor(211, 222, 232);
+        doc.text(cvProfile.role, margin, 24);
+        doc.setFontSize(8);
+        doc.text("Nairobi, Kenya  |  https://enuel.site  |  github.com/manuuh117", margin, 32);
+        doc.text("linkedin.com/in/emmanuel-mugendi-35655636a", margin, 37);
     };
 
-    const addWrapped = (text, options = {}) => {
-        const fontSize = options.fontSize || 9;
-        const lineHeight = options.lineHeight || 4.5;
-        doc.setFont("helvetica", options.bold ? "bold" : "normal");
-        doc.setFontSize(fontSize);
-        doc.setTextColor(...(options.color || [55, 65, 81]));
-        const lines = doc.splitTextToSize(text, contentWidth);
-        ensureSpace(lines.length * lineHeight + (options.gapAfter || 1));
-        doc.text(lines, margin, y);
-        y += lines.length * lineHeight + (options.gapAfter || 1);
+    const addPage = () => {
+        doc.addPage();
+        y = 18;
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9);
+        doc.setTextColor(...muted);
+        doc.text(cvProfile.name + "  |  CONTINUED", margin, 12);
+        doc.setDrawColor(220, 226, 231);
+        doc.line(margin, 15, pageWidth - margin, 15);
+    };
+
+    const ensureSpace = (height) => {
+        if (y + height > pageHeight - 17) addPage();
     };
 
     const addSection = (title) => {
-        ensureSpace(12);
-        y += 3;
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(10);
-        doc.setTextColor(25, 52, 78);
-        doc.text(title.toUpperCase(), margin, y);
+        ensureSpace(11);
         y += 2;
-        doc.setDrawColor(80, 125, 160);
-        doc.setLineWidth(0.35);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9.5);
+        doc.setTextColor(...accent);
+        doc.text(title.toUpperCase(), margin, y);
+        y += 2.5;
+        doc.setDrawColor(207, 218, 226);
+        doc.setLineWidth(0.3);
         doc.line(margin, y, pageWidth - margin, y);
-        y += 5;
+        y += 4;
     };
 
-    // Header
-    doc.setFillColor(18, 31, 46);
-    doc.rect(0, 0, pageWidth, 43, "F");
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(20);
-    doc.setTextColor(255, 255, 255);
-    doc.text(cvProfile.name, margin, 17);
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(9);
-    doc.setTextColor(202, 216, 229);
-    doc.text(doc.splitTextToSize(cvProfile.role, contentWidth), margin, 24);
-    doc.setFontSize(8);
-    doc.text(cvProfile.location + "  |  " + cvProfile.links.join("  |  "), margin, 34, { maxWidth: contentWidth });
-    y = 52;
+    const addText = (value, options = {}) => {
+        const fontSize = options.fontSize || 8.6;
+        const lineHeight = options.lineHeight || 4.0;
+        doc.setFont("helvetica", options.bold ? "bold" : "normal");
+        doc.setFontSize(fontSize);
+        doc.setTextColor(...(options.color || ink));
+        const lines = doc.splitTextToSize(value, contentWidth - (options.indent || 0));
+        const height = lines.length * lineHeight + (options.gapAfter ?? 1);
+        ensureSpace(height);
+        doc.text(lines, margin + (options.indent || 0), y);
+        y += height;
+    };
 
-    addSection("Professional Summary");
-    addWrapped(cvProfile.summary, { fontSize: 9, lineHeight: 4.5, gapAfter: 2 });
+    drawPageHeader();
+    y = 51;
+
+    addSection("Professional Profile");
+    addText(cvProfile.summary, { fontSize: 8.8, lineHeight: 4.2, gapAfter: 2 });
 
     addSection("Professional Experience");
-    cvProfile.experience.forEach(job => {
-        addWrapped(job.title + " | " + job.company, { bold: true, fontSize: 9.5, color: [25, 52, 78], gapAfter: 1 });
-        addWrapped(job.period, { fontSize: 8, color: [105, 115, 125], gapAfter: 1 });
-        job.bullets.forEach(item => addWrapped("• " + item, { fontSize: 8.5, lineHeight: 4.1, gapAfter: 1 }));
-        y += 2;
+    cvProfile.experience.forEach((job) => {
+        addText(job.title + " | " + job.company, { bold: true, fontSize: 9.4, color: navy, gapAfter: 0.5 });
+        addText(job.period, { fontSize: 8, color: muted, gapAfter: 1 });
+        job.bullets.forEach((bullet) => {
+            addText("- " + bullet, { fontSize: 8.3, lineHeight: 3.9, indent: 2, gapAfter: 0.7 });
+        });
+        y += 1;
     });
 
     addSection("Technical Skills");
     cvProfile.skills.forEach(([label, value]) => {
-        addWrapped(label + ": " + value, { fontSize: 8.5, lineHeight: 4.1, gapAfter: 1 });
+        addText(label + ": " + value, { fontSize: 8.3, lineHeight: 3.9, gapAfter: 0.7 });
     });
 
     addSection("Selected Projects");
-    cvProfile.projects.forEach(project => {
-        addWrapped(project.name, { bold: true, fontSize: 9.2, color: [25, 52, 78], gapAfter: 1 });
-        addWrapped("Technology: " + project.tech, { fontSize: 8, color: [90, 100, 110], gapAfter: 1 });
-        addWrapped(project.detail, { fontSize: 8.5, lineHeight: 4.1, gapAfter: 2 });
+    cvProfile.projects.forEach((project) => {
+        addText(project.name, { bold: true, fontSize: 9, color: navy, gapAfter: 0.5 });
+        addText("Technologies: " + project.tech, { fontSize: 7.8, color: muted, gapAfter: 0.5 });
+        addText(project.detail, { fontSize: 8.2, lineHeight: 3.8, gapAfter: 2 });
     });
 
     addSection("Education");
-    addWrapped(cvProfile.education.institution + " — " + cvProfile.education.qualification, { bold: true, fontSize: 9, gapAfter: 1 });
-    addWrapped(cvProfile.education.status + ". Relevant coursework: " + cvProfile.education.coursework, { fontSize: 8.5, lineHeight: 4.1, gapAfter: 1 });
+    addText(cvProfile.education.qualification + " | " + cvProfile.education.institution, {
+        bold: true, fontSize: 8.8, color: navy, gapAfter: 0.5
+    });
+    addText(cvProfile.education.status + " | Relevant coursework: " + cvProfile.education.coursework, {
+        fontSize: 8.2, lineHeight: 3.8, gapAfter: 1
+    });
 
-    // Add unobtrusive page numbers.
     const pageCount = doc.internal.getNumberOfPages();
     for (let page = 1; page <= pageCount; page++) {
         doc.setPage(page);
+        doc.setDrawColor(225, 230, 234);
+        doc.line(margin, pageHeight - 13, pageWidth - margin, pageHeight - 13);
         doc.setFont("helvetica", "normal");
         doc.setFontSize(7);
-        doc.setTextColor(125, 135, 145);
-        doc.text("Kimathi Emmanuel Mugendi  |  " + page + " / " + pageCount, pageWidth - margin, pageHeight - 8, { align: "right" });
+        doc.setTextColor(...muted);
+        doc.text("Kimathi Emmanuel Mugendi", margin, pageHeight - 8);
+        doc.text(page + " / " + pageCount, pageWidth - margin, pageHeight - 8, { align: "right" });
     }
 
     doc.save("Kimathi-Emmanuel-Mugendi-CV.pdf");
