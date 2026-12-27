@@ -978,6 +978,7 @@ const applyViewMode = (mode) => {
 };
 if (savedViewMode === 'clean') {
     document.documentElement.setAttribute('data-view-mode', 'clean');
+    setProjectViewMode(true);
 }
 if (viewModeButton) {
     viewModeButton.addEventListener('click', () => {
