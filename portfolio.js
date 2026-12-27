@@ -754,178 +754,278 @@ if (projectSwiperElement && typeof Swiper !== 'undefined') {
     );
 }
 
-// 11. Terminal CV Generator
+// 11. CV Generator — shared profile for terminal and downloadable PDF
 // ==========================================
-const cvData = `
-=========================================================
-NUEL (EMMANUEL)
-Full-Stack Software Engineer | SaaS & FinTech Systems
-=========================================================
+const cvProfile = {
+    name: "Kimathi Emmanuel Mugendi",
+    role: "Software Engineer | Full-Stack Development, Fintech & SaaS",
+    location: "Kenya",
+    links: [
+        "Portfolio: https://enuel.site",
+        "GitHub: https://github.com/manuuh117",
+        "LinkedIn: https://linkedin.com/in/emmanuel-mugendi-35655636a"
+    ],
+    summary: "Software engineer with professional development experience alongside a Software Engineering degree. Builds and maintains web applications, trading workflows and data-driven products, with practical experience across frontend development, backend integration, APIs, real-time communication and deployment.",
+    experience: [{
+        title: "Software Developer",
+        company: "EliteScope",
+        period: "Professional experience alongside university studies",
+        bullets: [
+            "Contribute to the development and maintenance of trading-platform features and user-facing workflows.",
+            "Build and refine frontend interfaces connected to backend services and external APIs.",
+            "Work with real-time market-data and application workflows, including WebSocket-based integrations.",
+            "Investigate application issues involving connection state, contract workflows and data consistency."
+        ]
+    }],
+    skills: [
+        ["Languages", "JavaScript, PHP, HTML5, CSS3"],
+        ["Frontend", "React, Next.js, Bootstrap, Tailwind CSS, responsive web design"],
+        ["Backend", "Node.js, PHP, REST APIs, WebSockets"],
+        ["Authentication", "OAuth 2.0, PKCE, session and token management"],
+        ["Databases", "PostgreSQL, Supabase, Redis, IndexedDB"],
+        ["Payments & integrations", "M-Pesa Daraja API, STK Push, Deriv API, Maps APIs, third-party REST and WebSocket APIs"],
+        ["DevOps & tools", "Docker, Docker Compose, Git, GitHub Actions, Linux, VPS deployment"],
+        ["Engineering", "Real-time systems, asynchronous programming, state management, debugging, error handling and data reconciliation"]
+    ],
+    projects: [
+        {
+            name: "Trading Platform Engineering",
+            tech: "JavaScript, PHP/Node.js, WebSockets, Deriv API, OAuth PKCE, Supabase",
+            detail: "Developed trading-platform interfaces and workflows integrating account services, live market data and contract operations. Worked on reliability concerns including stale connections, duplicate contract handling and state reconciliation."
+        },
+        {
+            name: "SpendWiser — M-Pesa Statement Analytics",
+            tech: "JavaScript, PDF.js, Web Workers, IndexedDB",
+            detail: "Built a browser-based tool that parses and categorises Safaricom M-Pesa PDF statements locally, with transaction visualisation and client-side data handling."
+        },
+        {
+            name: "Multi-Tenant Trading SaaS",
+            tech: "React, JavaScript, Node.js, Supabase, Docker, REST APIs",
+            detail: "Designed shared application foundations for multiple business tenants, including tenant-specific branding, domains, API configuration, user management and subscription workflows."
+        },
+        {
+            name: "Property Rental Marketplace",
+            tech: "React, Tailwind CSS, Maps API, WhatsApp integration",
+            detail: "Developed marketplace user flows for property listings, saved properties, location discovery and communication between property owners and prospective tenants."
+        },
+        {
+            name: "Tourism & B&B Booking Platform",
+            tech: "Next.js, React, M-Pesa integration, admin/CMS workflows",
+            detail: "Worked on a mobile-first booking experience with destination presentation, image management, dynamic pricing and payment-related workflows."
+        },
+        {
+            name: "MarzTech",
+            tech: "Software product development, web applications, APIs and deployment",
+            detail: "Co-founded a software venture focused on delivering practical technology solutions, from requirements analysis and application development to integrations, deployment and ongoing support."
+        }
+    ],
+    education: {
+        institution: "Zetech University",
+        qualification: "Bachelor of Science in Software Engineering",
+        status: "Final year",
+        coursework: "Network Engineering, Programming, IT Project Management and User-Centred Design"
+    }
+};
 
-> SUMMARY
-Product-minded software engineer with experience translating business requirements into scalable web and SaaS systems. Experienced in building real-time web applications, API integrations, and business automation systems.
+function buildCVTerminalText() {
+    const lines = [
+        "==============================================================",
+        cvProfile.name.toUpperCase(),
+        cvProfile.role,
+        cvProfile.location,
+        ...cvProfile.links,
+        "==============================================================",
+        "",
+        "> PROFESSIONAL SUMMARY",
+        cvProfile.summary,
+        "",
+        "> PROFESSIONAL EXPERIENCE",
+        ...cvProfile.experience.flatMap(job => [
+            job.title + " — " + job.company,
+            job.period,
+            ...job.bullets.map(item => "• " + item),
+            ""
+        ]),
+        "> TECHNICAL SKILLS",
+        ...cvProfile.skills.map(([label, value]) => "- " + label + ": " + value),
+        "",
+        "> SELECTED PROJECTS",
+        ...cvProfile.projects.flatMap((project, index) => [
+            (index + 1) + ". " + project.name,
+            "   Tech: " + project.tech,
+            "   " + project.detail,
+            ""
+        ]),
+        "> EDUCATION",
+        cvProfile.education.institution,
+        cvProfile.education.qualification + " — " + cvProfile.education.status,
+        "Relevant coursework: " + cvProfile.education.coursework,
+        "",
+        "=============================================================="
+    ];
+    return lines.join("\n");
+}
 
-> TECHNICAL SKILLS
-- Languages: JavaScript, PHP, HTML5, CSS3
-- Frontend: React, Next.js, Bootstrap, Tailwind CSS, Responsive Web Design, PWA
-- Backend: Node.js, PHP, REST APIs, WebSockets
-- Authentication: OAuth 2.0, PKCE, session/token management
-- Databases: PostgreSQL, Supabase, Redis, local databases
-- Payments: M-Pesa Daraja API, STK Push
-- DevOps: Docker, Docker Compose, Git, GitHub Actions, VPS deployment, Linux
-- Integrations: Deriv API, Maps APIs, WhatsApp integrations, third-party REST/WebSocket APIs
-- Engineering: Real-time systems, async programming, state management, error handling, retries, idempotency, reconciliation, debugging
-- Architecture: SaaS, multi-tenancy, API-driven systems, client-server architecture
-
-> KEY PROJECTS
-1. Real-Time Trading Platform (Lead Software Engineer)
-Tech: JavaScript, PHP/Node.js, WebSockets, Deriv API, OAuth PKCE, Supabase
-Designed and developed a web-based trading platform integrating the Deriv API for real-time market data, account management, contract execution and automated trading workflows. Diagnosed and improved reliability issues involving stale connections, duplicate contracts, and state reconciliation.
-
-2. Multi-Tenant Trading SaaS
-Tech: React/JavaScript, Node.js, Supabase, Docker, REST APIs
-Designed application architecture supporting multiple business tenants from a shared codebase, including tenant-specific branding, domains, API configuration, user management, and subscriptions.
-
-3. Property Rental Marketplace (Full-Stack Developer)
-Tech: React, Tailwind, Maps API, WhatsApp integration
-Developed a marketplace architecture connecting property owners and prospective tenants, including role-based user flows, property listings, saved properties, location/map integration and WhatsApp-based sharing.
-
-4. Tourism & B&B Booking Platform
-Tech: Next.js/React, M-Pesa, CMS/admin system
-Developed booking architecture including M-Pesa payments, image management, dynamic pricing, and mobile-first design.
-
-5. MarsTech (Founder / Software Engineer)
-Develop and deliver custom software solutions for businesses, covering requirements analysis, system architecture, web development, API integrations, deployment and ongoing technical support.
-
-> EDUCATION
-Zetech University
-Bachelor's degree — Software Engineering
-Relevant coursework: Network Engineering, Programming, IT Project Management, User-Centred Design.
-`;
-
+const cvData = buildCVTerminalText();
 const btnGenerateCv = document.getElementById('btn-generate-cv');
+const btnDownloadCv = document.getElementById('btn-download-cv');
 const cvOverlay = document.getElementById('cv-terminal-overlay');
 const cvOutput = document.getElementById('cv-terminal-output');
 const cvClose = document.getElementById('cv-close-btn');
 let typeInterval = null;
 
-if (btnGenerateCv) {
+if (btnGenerateCv && cvOverlay && cvOutput) {
     btnGenerateCv.addEventListener('click', () => {
         cvOverlay.style.display = 'flex';
         cvOutput.textContent = '';
-        if(soundEnabled) playUiTick();
-        if(typeInterval) clearInterval(typeInterval);
-        
+        if (soundEnabled) playUiTick();
+        if (typeInterval) clearInterval(typeInterval);
+
         let index = 0;
-        const typeSpeed = 5; // Fast typing
         typeInterval = setInterval(() => {
             cvOutput.textContent += cvData.charAt(index);
             index++;
-            cvOverlay.scrollTop = cvOverlay.scrollHeight; // Auto-scroll
-            
-            if (index % 15 === 0 && soundEnabled) playUiTick(); // Typing sound
-            
+            cvOverlay.scrollTop = cvOverlay.scrollHeight;
+            if (index % 15 === 0 && soundEnabled) playUiTick();
+
             if (index >= cvData.length) {
                 clearInterval(typeInterval);
                 cvOutput.textContent += '\n\n> DATA_EXTRACTION_COMPLETE...\n> ';
-                
-                // Create a manual download button to bypass mobile async download blocking
                 const finalBtn = document.createElement('button');
                 finalBtn.className = 'btn btn-primary magnetic-btn hover-sound';
                 finalBtn.style.marginTop = '1rem';
                 finalBtn.textContent = '> DOWNLOAD_PDF.exe';
-                finalBtn.onclick = () => {
+                finalBtn.addEventListener('click', () => {
                     finalBtn.textContent = '> GENERATING...';
                     downloadCV();
-                    setTimeout(() => {
-                        finalBtn.textContent = '> DOWNLOADED_SUCCESSFULLY';
-                    }, 2000);
-                };
-                
+                    finalBtn.textContent = '> PDF_EXPORT_STARTED';
+                });
                 cvOutput.appendChild(document.createElement('br'));
                 cvOutput.appendChild(finalBtn);
             }
-        }, typeSpeed);
+        }, 4);
     });
 }
 
-if (cvClose) {
+if (cvClose && cvOverlay && cvOutput) {
     cvClose.addEventListener('click', () => {
         cvOverlay.style.display = 'none';
         cvOutput.textContent = '';
-        if(typeInterval) clearInterval(typeInterval);
+        if (typeInterval) clearInterval(typeInterval);
+    });
+}
+
+if (btnDownloadCv) {
+    btnDownloadCv.addEventListener('click', (event) => {
+        event.preventDefault();
+        downloadCV();
     });
 }
 
 function downloadCV() {
-    // Format the raw terminal text into structured HTML for the PDF
-    let htmlContent = cvData
-        .replace(/=========================================================/g, '<hr style="margin: 15px 0; border: 1px solid #333;">')
-        .replace(/> (SUMMARY|TECHNICAL SKILLS|KEY PROJECTS|EDUCATION)/g, match => `<h2 style="color: #000; margin-top: 25px; margin-bottom: 10px; font-size: 18px; text-transform: uppercase;">${match.substring(2)}</h2>`)
-        .replace(/NUEL \(EMMANUEL\)/g, '<h1 style="margin:0; font-size: 28px; color:#000;">NUEL (EMMANUEL)</h1>')
-        .replace(/Full-Stack Software Engineer \| SaaS & FinTech Systems/g, '<h3 style="margin:5px 0 0 0; color:#555; font-weight:normal;">Full-Stack Software Engineer | SaaS & FinTech Systems</h3>')
-        .replace(/\n/g, '<br>');
-        
-    // Create an isolated iframe to prevent the website's CSS and scroll position from ruining the PDF
-    const iframe = document.createElement('iframe');
-    iframe.style.position = 'fixed';
-    iframe.style.top = '0';
-    iframe.style.left = '0';
-    iframe.style.width = '800px';
-    iframe.style.height = '100vh'; // Flexible height
-    iframe.style.zIndex = '-9999';
-    iframe.style.pointerEvents = 'none';
-    iframe.style.opacity = '0';
-    document.body.appendChild(iframe);
-    
-    // Write the CV HTML directly into the iframe's isolated document
-    const iframeDoc = iframe.contentWindow.document;
-    iframeDoc.open();
-    iframeDoc.write(`
-        <!DOCTYPE html>
-        <html>
-        <head>
-            <style>
-                body {
-                    margin: 0;
-                    padding: 40px;
-                    font-family: Helvetica, Arial, sans-serif;
-                    color: #222;
-                    line-height: 1.6;
-                    font-size: 14px;
-                    background: #FFFFFF;
-                }
-                h1, h2, h3 { color: #000; }
-                h1 { margin: 0; font-size: 28px; }
-                h2 { margin-top: 25px; margin-bottom: 10px; font-size: 18px; text-transform: uppercase; }
-                h3 { margin: 5px 0 0 0; color: #555; font-weight: normal; }
-                hr { margin: 15px 0; border: 1px solid #333; }
-            </style>
-        </head>
-        <body>
-            <div id="cv-content">
-                ${htmlContent}
-            </div>
-        </body>
-        </html>
-    `);
-    iframeDoc.close();
-    
-    // Give the iframe 100ms to parse the HTML before printing
-    setTimeout(() => {
-        iframe.contentWindow.focus();
-        iframe.contentWindow.print();
-        
-        // Remove the iframe after printing is initiated
-        setTimeout(() => {
-            document.body.removeChild(iframe);
-        }, 1000);
-    }, 100);
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+        window.alert("The PDF generator could not load. Please try again in a moment.");
+        return;
+    }
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: "mm", format: "a4", compress: true });
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const pageHeight = doc.internal.pageSize.getHeight();
+    const margin = 17;
+    const contentWidth = pageWidth - margin * 2;
+    let y = 18;
+
+    const ensureSpace = (height) => {
+        if (y + height > pageHeight - 16) {
+            doc.addPage();
+            y = 18;
+        }
+    };
+
+    const addWrapped = (text, options = {}) => {
+        const fontSize = options.fontSize || 9;
+        const lineHeight = options.lineHeight || 4.5;
+        doc.setFont("helvetica", options.bold ? "bold" : "normal");
+        doc.setFontSize(fontSize);
+        doc.setTextColor(...(options.color || [55, 65, 81]));
+        const lines = doc.splitTextToSize(text, contentWidth);
+        ensureSpace(lines.length * lineHeight + (options.gapAfter || 1));
+        doc.text(lines, margin, y);
+        y += lines.length * lineHeight + (options.gapAfter || 1);
+    };
+
+    const addSection = (title) => {
+        ensureSpace(12);
+        y += 3;
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(10);
+        doc.setTextColor(25, 52, 78);
+        doc.text(title.toUpperCase(), margin, y);
+        y += 2;
+        doc.setDrawColor(80, 125, 160);
+        doc.setLineWidth(0.35);
+        doc.line(margin, y, pageWidth - margin, y);
+        y += 5;
+    };
+
+    // Header
+    doc.setFillColor(18, 31, 46);
+    doc.rect(0, 0, pageWidth, 43, "F");
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(20);
+    doc.setTextColor(255, 255, 255);
+    doc.text(cvProfile.name, margin, 17);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    doc.setTextColor(202, 216, 229);
+    doc.text(doc.splitTextToSize(cvProfile.role, contentWidth), margin, 24);
+    doc.setFontSize(8);
+    doc.text(cvProfile.location + "  |  " + cvProfile.links.join("  |  "), margin, 34, { maxWidth: contentWidth });
+    y = 52;
+
+    addSection("Professional Summary");
+    addWrapped(cvProfile.summary, { fontSize: 9, lineHeight: 4.5, gapAfter: 2 });
+
+    addSection("Professional Experience");
+    cvProfile.experience.forEach(job => {
+        addWrapped(job.title + " | " + job.company, { bold: true, fontSize: 9.5, color: [25, 52, 78], gapAfter: 1 });
+        addWrapped(job.period, { fontSize: 8, color: [105, 115, 125], gapAfter: 1 });
+        job.bullets.forEach(item => addWrapped("• " + item, { fontSize: 8.5, lineHeight: 4.1, gapAfter: 1 }));
+        y += 2;
+    });
+
+    addSection("Technical Skills");
+    cvProfile.skills.forEach(([label, value]) => {
+        addWrapped(label + ": " + value, { fontSize: 8.5, lineHeight: 4.1, gapAfter: 1 });
+    });
+
+    addSection("Selected Projects");
+    cvProfile.projects.forEach(project => {
+        addWrapped(project.name, { bold: true, fontSize: 9.2, color: [25, 52, 78], gapAfter: 1 });
+        addWrapped("Technology: " + project.tech, { fontSize: 8, color: [90, 100, 110], gapAfter: 1 });
+        addWrapped(project.detail, { fontSize: 8.5, lineHeight: 4.1, gapAfter: 2 });
+    });
+
+    addSection("Education");
+    addWrapped(cvProfile.education.institution + " — " + cvProfile.education.qualification, { bold: true, fontSize: 9, gapAfter: 1 });
+    addWrapped(cvProfile.education.status + ". Relevant coursework: " + cvProfile.education.coursework, { fontSize: 8.5, lineHeight: 4.1, gapAfter: 1 });
+
+    // Add unobtrusive page numbers.
+    const pageCount = doc.internal.getNumberOfPages();
+    for (let page = 1; page <= pageCount; page++) {
+        doc.setPage(page);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7);
+        doc.setTextColor(125, 135, 145);
+        doc.text("Kimathi Emmanuel Mugendi  |  " + page + " / " + pageCount, pageWidth - margin, pageHeight - 8, { align: "right" });
+    }
+
+    doc.save("Kimathi-Emmanuel-Mugendi-CV.pdf");
 }
 
-
 // ==========================================
-// Accessible appearance preferences
+// // Accessible appearance preferences
 const appearanceButton = document.getElementById('appearance-btn');
 const appearanceMenu = document.getElementById('appearance-menu');
 const appearanceOptions = document.querySelectorAll('.appearance-option');
