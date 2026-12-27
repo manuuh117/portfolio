@@ -515,7 +515,7 @@ setInterval(drawRain, 33);
         clearTimers();
         state = 'waiting';
         target.dataset.state = 'waiting';
-        target.textContent = 'Wait for green';
+        target.textContent = 'HOLD';
         target.disabled = false;
         status.textContent = 'Stay ready. Do not tap yet.';
         waitTimer = window.setTimeout(() => {
@@ -523,9 +523,9 @@ setInterval(drawRain, 33);
             state = 'ready';
             signalAt = performance.now();
             target.dataset.state = 'ready';
-            target.textContent = 'TAP NOW';
-            status.textContent = 'NOW — tap the signal.';
-        }, 1400 + Math.random() * 2200);
+            target.textContent = 'TAP';
+            status.textContent = 'SIGNAL LIVE / REACT NOW';
+        }, 1700 + Math.random() * 2800);
     };
 
     const startGame = () => {
@@ -548,7 +548,7 @@ setInterval(drawRain, 33);
             state = 'result';
             target.dataset.state = 'early';
             target.textContent = 'Too early';
-            status.textContent = 'False start. Wait for the green signal next round.';
+            status.textContent = 'FALSE START / HOLD UNTIL THE SIGNAL.';
             renderStats('False start');
         } else if (state === 'ready') {
             const reaction = Math.round(performance.now() - signalAt);
