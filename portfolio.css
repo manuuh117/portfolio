@@ -211,10 +211,8 @@ h1, h2, h3, h4 {
     transform: translateY(-5px);
 }
 
-/* GSAP Initial States */
-.gsap-fade-up, .gsap-fade-left, .gsap-fade-right, .gsap-stagger {
-    visibility: hidden; /* GSAP will handle visibility */
-}
+/* Content remains visible when optional animation libraries are unavailable.
+   GSAP applies its own initial states when the animation sequence starts. */
 
 /* Terminal Boot Screen */
 #terminal-boot {
@@ -222,7 +220,7 @@ h1, h2, h3, h4 {
     top: 0; left: 0; width: 100vw; height: 100vh;
     background-color: #000;
     z-index: 10000;
-    display: flex;
+    display: none;
     flex-direction: column;
     justify-content: center;
     padding: 2rem;
