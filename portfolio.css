@@ -2726,3 +2726,6 @@ html[data-view-mode="clean"][data-clean-appearance="system"] .view-mode-btn {
     html[data-view-mode="clean"] .appearance-btn { min-width: 38px; padding: .5rem; }
     html[data-view-mode="clean"] .appearance-btn span { display: none; }
 }
+
+/* The Showcase view retains its existing multi-theme switcher. */
+html:not([data-view-mode="clean"]) .appearance-control { display: none; }
