@@ -88,6 +88,13 @@ const lines = [
 ];
 
 function runBootSequence() {
+    // Clean view prioritizes immediate access to the portfolio content.
+    if (document.documentElement.getAttribute('data-view-mode') === 'clean') {
+        if (bootScreen) bootScreen.style.display = 'none';
+        document.body.style.overflow = 'auto';
+        return;
+    }
+
     let delay = 0;
     lines.forEach((line) => {
         setTimeout(() => {
