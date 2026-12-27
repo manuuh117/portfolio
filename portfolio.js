@@ -204,14 +204,29 @@ function initGSAPAnimations() {
         );
     });
 
-    // 4.5 Horizontal Marquee Loop
+    // 4.5 Dimensional horizontal word ribbon
     const marquee = document.querySelector('.gsap-marquee');
-    if (marquee) {
+    if (marquee && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         gsap.to(marquee, {
             xPercent: -50,
             ease: "none",
             duration: 25,
             repeat: -1
+        });
+    }
+
+    // 4.6 Subtle 3D section arrivals. Animate inner content, not section
+    // shells, so page height, anchor positions and fixed navigation stay stable.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.utils.toArray('main > section:not(.hero-section) .section-container').forEach((content) => {
+            gsap.fromTo(content,
+                { y: 46, rotateX: 2.2, scale: 0.988, autoAlpha: 0.78, transformPerspective: 1100, transformOrigin: '50% 0%' },
+                {
+                    y: 0, rotateX: 0, scale: 1, autoAlpha: 1,
+                    duration: 1.05, ease: 'power3.out',
+                    scrollTrigger: { trigger: content.parentElement, start: 'top 82%', once: true }
+                }
+            );
         });
     }
 
